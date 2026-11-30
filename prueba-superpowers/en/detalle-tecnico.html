@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Superpowers with a local model: 60 runs · Federico Block</title>
+<meta name="description" content="Conditions, results by problem, scope and issues of the comparison.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Superpowers with a local model: 60 runs">
+<meta property="og:description" content="Conditions, results by problem, scope and issues of the comparison.">
+<meta property="article:published_time" content="2026-11-30">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex">
+<link rel="alternate" hreflang="es" href="../detalle-tecnico.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#000000}a:hover{color:#e2231a}.ico:hover{color:#000000 !important}
+.wrap{max-width:920px;margin:0 auto}
+.sec{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:20px}
+.con{grid-column:4 / 13}
+.c3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px;row-gap:56px}
+.row{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));column-gap:24px;padding:18px 0;border-bottom:1px solid #d9d9d9}
+.rule{height:3px;background:#000000;margin-bottom:28px;transform-origin:left center}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline: view()){.rule{animation:draw linear both;animation-timeline:view();animation-range:entry 0% cover 15%}}}
+.badge{display:inline-flex;font-size:12px;line-height:1;border-radius:3px;overflow:hidden;text-decoration:none;font-weight:600}.badge span{padding:4px 6px}.badge .k{background:#555555;color:#ffffff}.badge .v{background:#000000;color:#ffffff}.badge:hover .v{background:#e2231a}
+.more{display:inline-flex;align-items:center;gap:12px;font-weight:700;text-decoration:none;color:#000000}.more svg{transition:transform .2s ease}.more:hover svg{transform:translateX(4px)}
+@media (prefers-reduced-motion:reduce){.more svg{transition:none}}
+.yr{grid-column:1 / 3}
+.tx{grid-column:3 / 10}
+@media (max-width:900px){.con{grid-column:1 / -1}.c3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.c3{grid-template-columns:minmax(0,1fr)}.yr,.tx{grid-column:1 / -1}.row{row-gap:4px}}
+
+.note-body{max-width:36em}.note-body p{margin:0 0 18px}.note-body h2{margin:36px 0 18px;font:400 22px/1.25 'Helvetica Neue',Helvetica,Arial,sans-serif}.note-body h3{margin:28px 0 14px;font:400 19px/1.3 'Helvetica Neue',Helvetica,Arial,sans-serif}
+.note-body section{margin:0;padding:0}.note-body ul,.note-body ol{padding-left:24px;margin:0 0 22px}.note-body li{margin-bottom:10px}.note-body a:focus-visible,summary:focus-visible,.table-scroll:focus-visible{outline:2px solid #e2231a;outline-offset:4px}
+.downloads{display:flex;flex-wrap:wrap;gap:12px 24px;margin:24px 0;font-size:16px}.download{text-underline-offset:4px}.note-body details{padding:14px 0;border-top:1px solid #d9d9d9}.note-body summary{cursor:pointer;font-size:16px}.note-body details p{margin:14px 0 0}.source-note,.small{font-size:15px;color:#6b6b6b}
+.technical .note-body{max-width:none}.prose{max-width:36em}.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-bottom:28px}.facts strong{display:block;font-size:32px;font-weight:400}.facts p{font-size:16px}.technical nav{display:flex;flex-wrap:wrap;gap:12px 24px;margin:0 0 30px;font-size:16px}
+.table-scroll{max-width:100%;overflow-x:auto;margin:24px 0}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;line-height:1.5}caption{text-align:left;font-size:17px;margin-bottom:14px}th,td{padding:12px 8px;border-bottom:1px solid #d9d9d9;vertical-align:top}thead th{border-top:1px solid #000;border-bottom:1px solid #000;font-weight:600}tbody th{font-weight:400;min-width:155px}.model{color:#6b6b6b}.numeric{white-space:nowrap;font-variant-numeric:tabular-nums}.ok{font-weight:600}
+.diagram{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:24px 0}.diagram p{font-size:16px}.callout{margin:24px 0}.callout p{margin:0}.skip{position:absolute;left:20px;top:-100px;background:#fff;padding:8px}.skip:focus{top:10px}
+@media(max-width:600px){.diagram{grid-template-columns:1fr}.facts{gap:12px}.facts p{font-size:14px}table{min-width:900px}}
+@media print{.site-header,.site-footer,.more,.downloads,.skip{display:none}.site-article{padding:0!important}.wrap{max-width:none}.note-body{max-width:36em}.table-scroll{overflow:visible}table{min-width:0;font-size:8pt}th,td{padding:6px 4px}tr{break-inside:avoid}a{text-decoration:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Skip to content</a>
+<div style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #000000; background: #ffffff; font-size: 17px; line-height: 1.55">
+<header class="site-header" style="padding: clamp(32px, 4vw, 56px) max(10vw, 20px) 0">
+<div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px 40px">
+<div>
+<a href="../../index.html" style="display: block; font-size: clamp(28px, 3vw, 40px); line-height: 1.1; font-weight: 300; color: #6b6b6b; text-decoration: none">Federico Block</a>
+<p style="margin: 8px 0 0; color: #6b6b6b">Innovation and AI. Media, marketing and technology.</p>
+</div>
+<p style="margin: 0; display: flex; gap: 20px; padding-top: 12px">
+<a class="ico" href="https://www.linkedin.com/in/federicoblock/" aria-label="LinkedIn" style="display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; color: #6b6b6b"><svg width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="LinkedIn"><rect x="0.75" y="0.75" width="22.5" height="22.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"></rect><text x="12" y="17" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="currentColor">in</text></svg></a>
+<a class="ico" href="https://github.com/fedeblock" aria-label="GitHub" style="display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; color: #6b6b6b"><svg width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="GitHub"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a>
+</p>
+</div>
+</header>
+<article class="site-article technical" style="padding: clamp(64px, 7vw, 104px) max(10vw, 20px) clamp(80px, 9vw, 136px)">
+<div class="wrap"><div class="rule"></div>
+<p style="margin:0 0 12px;color:#6b6b6b">Some of what I think.</p>
+<h1 style="margin: 0 0 24px; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-weight: 400; font-size: clamp(28px, 3vw, 40px); line-height: 1.15">Superpowers with a local model: 60 runs</h1>
+<p style="margin:0 0 40px;color:#6b6b6b;max-width:36em">30 November 2026 · <a href="../detalle-tecnico.html" lang="es" hreflang="es">Leer en español</a></p>
+<div class="note-body">
+<main id="contenido">
+<nav aria-label="Sections"><a href="informe.html">Back to the note</a><a href="#condiciones">Conditions</a><a href="#resultados">Results</a><a href="#afirmar">What can be claimed</a><a href="#salvedades">Caveats</a></nav>
+<div class="prose"><p class="intro">Experiment run on 28 and 29 November 2026. It compares Pi with nothing added (<code>bare</code>) with Pi plus superpowers (<code>superpowers</code>). It is descriptive and exploratory.</p></div>
+
+<section id="condiciones"><h2>Conditions</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="What stayed the same"><table style="min-width:0"><caption>What stayed the same</caption><thead><tr><th scope="col">Item</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Model</th><td ><a href="https://huggingface.co/harness-hub/Qwen3.8-27B-pi-adapted-GGUF">Qwen 3.8 27B adapted to Pi</a>, Q8_0</td></tr><tr><th scope="row">Parameters</th><td >context 65,536, temperature 0.8, top-p 1</td></tr><tr><th scope="row">Reasoning</th><td >medium</td></tr><tr><th scope="row">Agent and server</th><td >Pi 1.7.0, Ollama 0.40.19</td></tr><tr><th scope="row">Machine</th><td >Apple M1 Ultra, 64 GB, macOS 26.6.2</td></tr><tr><th scope="row">Tools</th><td >read, bash, edit, write</td></tr><tr><th scope="row">Limit</th><td >30 minutes per run</td></tr><tr><th scope="row">Isolation</th><td >macOS sandbox, no internet</td></tr><tr><th scope="row">Grader</th><td >Rhino 1.7R4 (problems 01–19) and 1.7.7 (20–32), Java 1.8</td></tr></tbody></table></div>
+<div class="prose"><p>The <code>superpowers</code> setup adds the package <code>@tsubus/pi-superpowers</code> 7.0.2 with seven skills I chose: <code>using-superpowers</code>, <code>brainstorming</code>, <code>writing-plans</code>, <code>executing-plans</code>, <code>test-driven-development</code>, <code>systematic-debugging</code> and <code>verification-before-completion</code>. It is not the whole package.</p>
+<p>Runs went one at a time and the setup that went first alternated. The experiment was deliberately paused after 20 runs and resumed seven hours later with the same versions.</p></div>
+</section>
+
+<section id="resultados"><h2>Results</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Thirty runs per setup"><table style="min-width:0"><caption>Thirty runs per setup</caption><thead><tr><th scope="col"></th><th scope="col">bare</th><th scope="col">superpowers</th></tr></thead><tbody><tr><th scope="row">Pass all tests</th><td class="numeric">19 (63 %)</td><td class="numeric">20 (67 %)</td></tr><tr><th scope="row">Cut off by the limit</th><td class="numeric">7</td><td class="numeric">12</td></tr><tr><th scope="row">No file at all</th><td class="numeric">1</td><td class="numeric">3</td></tr><tr><th scope="row">Total time</th><td class="numeric">6 h 47 min</td><td class="numeric">9 h 24 min</td></tr><tr><th scope="row">Model generating time</th><td class="numeric">5.15 h</td><td class="numeric">7.75 h</td></tr><tr><th scope="row">Tool time</th><td class="numeric">1.64 h</td><td class="numeric">1.65 h</td></tr><tr><th scope="row">Mean score</th><td class="numeric">0.101</td><td class="numeric">0.100</td></tr></tbody></table></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="By problem (bare / superpowers)"><table style="min-width:0"><caption>By problem (bare / superpowers)</caption><thead><tr><th scope="col">Problem</th><th scope="col">Passes out of 3</th><th scope="col">Minutes over the 3</th><th scope="col">Shortest, bytes</th></tr></thead><tbody><tr><th scope="row">02</th><td class="numeric">3 / 3</td><td class="numeric">9 / 18</td><td class="numeric">127 / 141</td></tr><tr><th scope="row">05</th><td class="numeric">2 / 2</td><td class="numeric">37 / 55</td><td class="numeric">120 / 129</td></tr><tr><th scope="row">10</th><td class="numeric">3 / 3</td><td class="numeric">26 / 23</td><td class="numeric">104 / 112</td></tr><tr><th scope="row">20</th><td class="numeric">1 / 2</td><td class="numeric">56 / 63</td><td class="numeric">495 / 362</td></tr><tr><th scope="row">22</th><td class="numeric">0 / 0</td><td class="numeric">64 / 90</td><td class="numeric">— / —</td></tr><tr><th scope="row">25</th><td class="numeric">2 / 1</td><td class="numeric">84 / 90</td><td class="numeric">238 / 785</td></tr><tr><th scope="row">27</th><td class="numeric">1 / 3</td><td class="numeric">23 / 75</td><td class="numeric">291 / 208</td></tr><tr><th scope="row">28</th><td class="numeric">2 / 2</td><td class="numeric">64 / 74</td><td class="numeric">324 / 339</td></tr><tr><th scope="row">29</th><td class="numeric">2 / 1</td><td class="numeric">26 / 46</td><td class="numeric">324 / 328</td></tr><tr><th scope="row">31</th><td class="numeric">3 / 3</td><td class="numeric">18 / 30</td><td class="numeric">257 / 188</td></tr></tbody></table></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Passes as repetitions add up"><table style="min-width:0"><caption>Passes as repetitions add up</caption><thead><tr><th scope="col">Up to</th><th scope="col">bare</th><th scope="col">superpowers</th></tr></thead><tbody><tr><th scope="row">First repetition (10 per setup)</th><td class="numeric">5</td><td class="numeric">7</td></tr><tr><th scope="row">Second (20)</th><td class="numeric">12</td><td class="numeric">13</td></tr><tr><th scope="row">Third (30)</th><td class="numeric">19</td><td class="numeric">20</td></tr></tbody></table></div>
+<div class="prose"><p>The score is (best published size / bytes)², and zero if the solution does not pass. It is approximate with respect to the public table, because the original judge's wrapper is not published.</p></div>
+</section>
+
+<section id="afirmar"><h2>What can be claimed</h2>
+<div class="prose"><p>These calculations were done after seeing the data.</p>
+<ul>
+<li><strong>Passes:</strong> no difference seen. Each setup is better on 2 problems and they tie on 6. In paired runs, 5 in favour of superpowers and 4 of bare (sign test, p ≈ 1).</li>
+<li><strong>Time:</strong> superpowers used 38 % more, and more on 9 of 10 problems (sign test, p ≈ 0.02, after the fact). The excess is model generating time.</li>
+<li><strong>Size:</strong> similar. In the 15 pairs where both pass, bare is shorter in 9 (p ≈ 0.6).</li>
+<li><strong>Time to pass:</strong> in those pairs, bare gets there first in 11 (p ≈ 0.12). A tendency, not a result.</li>
+</ul></div>
+</section>
+
+<section id="salvedades"><h2>Caveats and issues</h2>
+<div class="prose"><ul>
+<li><strong>No skill read:</strong> no <code>SKILL.md</code> was opened, although in 14 of the 30 runs the reasoning or the answer mentions the skills. Loading superpowers added about 1,800 input tokens.</li>
+<li><strong>Temporary folder denied:</strong> the isolation does not allow <code>/tmp</code>, which the model uses out of habit. There was some permission denial in 20 of 30 runs of each setup (28 denials with superpowers, 22 without; some from paths the model made up). It is a defect of the benchmark.</li>
+<li><strong>Very long tests:</strong> in 4 runs of each setup, commands written by the model used up more than 10 minutes. There is no per-command limit.</li>
+<li><strong>Output cap:</strong> Pi asks for at most 16,384 tokens per answer; there were longer ones, up to 28,976.</li>
+<li><strong>Local grading:</strong> the grader passes 704 of 704 published solutions, but it is not the original judge. No accepted solution took more than 20 seconds to grade.</li>
+<li><strong>Review:</strong> I found no solutions faking the grader's markers and no reads of other runs.</li>
+</ul>
+<p>Sessions and solutions are not published. The data files are in Spanish.</p></div>
+<div class="downloads"><a class="download" href="../resultados.csv" download>Download the data as CSV</a><a class="download" href="../manifest.json" download>Download the conditions as JSON</a></div>
+</section>
+</main>
+</div>
+<p style="margin: 40px 0 0; text-align: right"><a class="more" href="../../pienso.html" aria-label="Back to Some of what I think (in Spanish)"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 14h11M15 10l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></p>
+</div>
+</article>
+<footer class="site-footer" style="padding: 0 max(10vw, 20px) 40px"><div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: #6b6b6b"><span>Federico Block, Madrid.</span><a href="../../agents.md" style="color: #6b6b6b">agents.md</a></div></footer>
+</div>
+</body>
+</html>
