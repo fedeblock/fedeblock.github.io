@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is it actually helping me? · Federico Block</title>
+<meta name="description" content="Superpowers against Pi with nothing added, same local model, 60 runs. It solved practically the same and took longer.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Is it actually helping me?">
+<meta property="og:description" content="Superpowers against Pi with nothing added, same local model, 60 runs. It solved practically the same and took longer.">
+<meta property="article:published_time" content="2026-11-30">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex">
+<link rel="alternate" hreflang="es" href="../informe.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#000000}a:hover{color:#e2231a}.ico:hover{color:#000000 !important}
+.wrap{max-width:920px;margin:0 auto}
+.sec{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:20px}
+.con{grid-column:4 / 13}
+.c3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px;row-gap:56px}
+.row{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));column-gap:24px;padding:18px 0;border-bottom:1px solid #d9d9d9}
+.rule{height:3px;background:#000000;margin-bottom:28px;transform-origin:left center}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline: view()){.rule{animation:draw linear both;animation-timeline:view();animation-range:entry 0% cover 15%}}}
+.badge{display:inline-flex;font-size:12px;line-height:1;border-radius:3px;overflow:hidden;text-decoration:none;font-weight:600}.badge span{padding:4px 6px}.badge .k{background:#555555;color:#ffffff}.badge .v{background:#000000;color:#ffffff}.badge:hover .v{background:#e2231a}
+.more{display:inline-flex;align-items:center;gap:12px;font-weight:700;text-decoration:none;color:#000000}.more svg{transition:transform .2s ease}.more:hover svg{transform:translateX(4px)}
+@media (prefers-reduced-motion:reduce){.more svg{transition:none}}
+.yr{grid-column:1 / 3}
+.tx{grid-column:3 / 10}
+@media (max-width:900px){.con{grid-column:1 / -1}.c3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.c3{grid-template-columns:minmax(0,1fr)}.yr,.tx{grid-column:1 / -1}.row{row-gap:4px}}
+
+.note-body{max-width:36em}.note-body p{margin:0 0 18px}.note-body h2{margin:36px 0 18px;font:400 22px/1.25 'Helvetica Neue',Helvetica,Arial,sans-serif}.note-body h3{margin:28px 0 14px;font:400 19px/1.3 'Helvetica Neue',Helvetica,Arial,sans-serif}
+.note-body section{margin:0;padding:0}.note-body ul,.note-body ol{padding-left:24px;margin:0 0 22px}.note-body li{margin-bottom:10px}.note-body a:focus-visible,summary:focus-visible,.table-scroll:focus-visible{outline:2px solid #e2231a;outline-offset:4px}
+.downloads{display:flex;flex-wrap:wrap;gap:12px 24px;margin:24px 0;font-size:16px}.download{text-underline-offset:4px}.note-body details{padding:14px 0;border-top:1px solid #d9d9d9}.note-body summary{cursor:pointer;font-size:16px}.note-body details p{margin:14px 0 0}.source-note,.small{font-size:15px;color:#6b6b6b}
+.technical .note-body{max-width:none}.prose{max-width:36em}.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-bottom:28px}.facts strong{display:block;font-size:32px;font-weight:400}.facts p{font-size:16px}.technical nav{display:flex;flex-wrap:wrap;gap:12px 24px;margin:0 0 30px;font-size:16px}
+.table-scroll{max-width:100%;overflow-x:auto;margin:24px 0}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;line-height:1.5}caption{text-align:left;font-size:17px;margin-bottom:14px}th,td{padding:12px 8px;border-bottom:1px solid #d9d9d9;vertical-align:top}thead th{border-top:1px solid #000;border-bottom:1px solid #000;font-weight:600}tbody th{font-weight:400;min-width:155px}.model{color:#6b6b6b}.numeric{white-space:nowrap;font-variant-numeric:tabular-nums}.ok{font-weight:600}
+.diagram{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:24px 0}.diagram p{font-size:16px}.callout{margin:24px 0}.callout p{margin:0}.skip{position:absolute;left:20px;top:-100px;background:#fff;padding:8px}.skip:focus{top:10px}
+@media(max-width:600px){.diagram{grid-template-columns:1fr}.facts{gap:12px}.facts p{font-size:14px}table{min-width:900px}}
+@media print{.site-header,.site-footer,.more,.downloads,.skip{display:none}.site-article{padding:0!important}.wrap{max-width:none}.note-body{max-width:36em}.table-scroll{overflow:visible}table{min-width:0;font-size:8pt}th,td{padding:6px 4px}tr{break-inside:avoid}a{text-decoration:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Skip to content</a>
+<div style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #000000; background: #ffffff; font-size: 17px; line-height: 1.55">
+<header class="site-header" style="padding: clamp(32px, 4vw, 56px) max(10vw, 20px) 0">
+<div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px 40px">
+<div>
+<a href="../../index.html" style="display: block; font-size: clamp(28px, 3vw, 40px); line-height: 1.1; font-weight: 300; color: #6b6b6b; text-decoration: none">Federico Block</a>
+<p style="margin: 8px 0 0; color: #6b6b6b">Innovation and AI. Media, marketing and technology.</p>
+</div>
+<p style="margin: 0; display: flex; gap: 20px; padding-top: 12px">
+<a class="ico" href="https://www.linkedin.com/in/federicoblock/" aria-label="LinkedIn" style="display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; color: #6b6b6b"><svg width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="LinkedIn"><rect x="0.75" y="0.75" width="22.5" height="22.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"></rect><text x="12" y="17" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="currentColor">in</text></svg></a>
+<a class="ico" href="https://github.com/fedeblock" aria-label="GitHub" style="display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; color: #6b6b6b"><svg width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="GitHub"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a>
+</p>
+</div>
+</header>
+<article class="site-article" style="padding: clamp(64px, 7vw, 104px) max(10vw, 20px) clamp(80px, 9vw, 136px)">
+<div class="wrap"><div class="rule"></div>
+<p style="margin:0 0 12px;color:#6b6b6b">Some of what I think.</p>
+<h1 style="margin: 0 0 24px; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-weight: 400; font-size: clamp(28px, 3vw, 40px); line-height: 1.15">Is it actually helping me?</h1>
+<p style="margin:0 0 40px;color:#6b6b6b;max-width:36em">30 November 2026 · <a href="../informe.html" lang="es" hreflang="es">Leer en español</a></p>
+<div class="note-body">
+<main id="contenido">
+<p class="intro">When a coding agent accepts extensions and skills, it is easy to keep adding things on the assumption that they help somehow. I wanted to know whether one of them was really helping me, and that meant measuring it.</p>
+<p>I tried <strong>superpowers</strong>, a set of working instructions (skills) for coding agents. I used a third-party adaptation for Pi (<code>@tsubus/pi-superpowers</code>) and loaded seven of its skills, chosen by me. I compared it with Pi with nothing added, using the same local model as in <a href="../../informe-agentes-locales/informe.html">my previous note</a> (in Spanish) and the same prompt.</p>
+<p id="respuesta"><strong>In this test it did not help me: it solved practically the same and took 38 % longer.</strong></p>
+
+<section id="prueba"><h2>A single difference</h2>
+<p>The tasks are ten <a href="https://bjin.github.io/go-codegolf-benchmark/">code golf</a> problems in JavaScript: solve a problem with the shortest possible program and pass all its tests. Each problem was attempted three times with each setup, 60 runs in total, with at most 30 minutes each and no internet access.</p>
+<p>The only thing that changed between one setup and the other was whether superpowers was loaded.</p>
+</section>
+
+<section id="resultados"><h2>What came out</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Thirty runs with each setup"><table style="min-width:0"><caption>Thirty runs with each setup</caption><thead><tr><th scope="col"></th><th scope="col">Nothing added</th><th scope="col">With superpowers</th></tr></thead><tbody><tr><th scope="row">Pass all tests</th><td class="numeric">19</td><td class="numeric">20</td></tr><tr><th scope="row">Cut off at 30 minutes</th><td class="numeric">7</td><td class="numeric">12</td></tr><tr><th scope="row">Total time</th><td class="numeric">6 h 47 min</td><td class="numeric">9 h 24 min</td></tr></tbody></table></div>
+<p>One more success in thirty tells nothing apart. Problem by problem, each setup did better on two and they tied on six. Time does separate: with superpowers it was higher on nine of the ten problems.</p>
+<p>Solution size, which is what code golf rewards, showed no clear advantage either.</p>
+</section>
+
+<section id="skills"><h2>What was actually measured</h2>
+<p>In none of the thirty runs with superpowers did the model open a skill. It received the instructions and the list of available skills, sometimes mentioned them while reasoning, and carried on without reading them.</p>
+<p>So this result is about loading superpowers in this setup, not about what its working methods would do if the model followed them. With another model, another task or an instruction that forces their use, the answer may be different.</p>
+</section>
+
+<section id="repeticiones"><h2>One round would have fooled me</h2>
+<p>After the first repetition of each problem, superpowers was ahead 7 to 5. It looked like an improvement. With the second and third rounds they ended 20 to 19.</p>
+<p>That is what I take from the test, besides the result: before accepting an improvement it is worth repeating it, and looking at what it costs as well as whether it succeeds.</p>
+</section>
+
+<section id="alcance"><h2>How far this goes</h2>
+<p>It is a small test: one model, ten problems of a single kind, three repetitions and one machine. It does not say whether superpowers is useful for developing a project, which is very different from solving a short puzzle.</p>
+<p>The <a href="detalle-tecnico.html">technical detail</a> has the conditions, the results by problem and the issues of the benchmark itself.</p>
+<div class="downloads"><a class="download" href="../resultados.csv" download>Download the data as CSV</a><a class="download" href="../manifest.json" download>Download the conditions as JSON</a></div>
+</section>
+</main>
+</div>
+<p style="margin: 40px 0 0; text-align: right"><a class="more" href="../../pienso.html" aria-label="Back to Some of what I think (in Spanish)"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 14h11M15 10l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></p>
+</div>
+</article>
+<footer class="site-footer" style="padding: 0 max(10vw, 20px) 40px"><div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: #6b6b6b"><span>Federico Block, Madrid.</span><a href="../../agents.md" style="color: #6b6b6b">agents.md</a></div></footer>
+</div>
+</body>
+</html>
