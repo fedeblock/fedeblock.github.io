@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coding with a local model · Federico Block</title>
+<meta name="description" content="Independence and offline work with a capable local model. A trial of Pi and OpenCode, other possible uses and a recommendation for the home lab.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Coding with a local model">
+<meta property="og:description" content="A local model can complete real tasks and stay available offline. What worked in this test and what possibilities it opens for a lab of your own.">
+<meta property="article:published_time" content="2026-11-25">
+<meta name="color-scheme" content="light">
+
+
+<meta name="robots" content="noindex">
+<link rel="alternate" hreflang="es" href="../informe.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#000000}a:hover{color:#e2231a}.ico:hover{color:#000000 !important}
+.wrap{max-width:920px;margin:0 auto}
+.sec{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:20px}
+.con{grid-column:4 / 13}
+.c3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px;row-gap:56px}
+.row{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));column-gap:24px;padding:18px 0;border-bottom:1px solid #d9d9d9}
+.rule{height:3px;background:#000000;margin-bottom:28px;transform-origin:left center}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline: view()){.rule{animation:draw linear both;animation-timeline:view();animation-range:entry 0% cover 15%}}}
+.badge{display:inline-flex;font-size:12px;line-height:1;border-radius:3px;overflow:hidden;text-decoration:none;font-weight:600}.badge span{padding:4px 6px}.badge .k{background:#555555;color:#ffffff}.badge .v{background:#000000;color:#ffffff}.badge:hover .v{background:#e2231a}
+.more{display:inline-flex;align-items:center;gap:12px;font-weight:700;text-decoration:none;color:#000000}.more svg{transition:transform .2s ease}.more:hover svg{transform:translateX(4px)}
+@media (prefers-reduced-motion:reduce){.more svg{transition:none}}
+.yr{grid-column:1 / 3}
+.tx{grid-column:3 / 10}
+@media (max-width:900px){.con{grid-column:1 / -1}.c3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.c3{grid-template-columns:minmax(0,1fr)}.yr,.tx{grid-column:1 / -1}.row{row-gap:4px}}
+
+.note-body{max-width:36em}.note-body p{margin:0 0 18px}.note-body h2{margin:36px 0 18px;font:400 22px/1.25 'Helvetica Neue',Helvetica,Arial,sans-serif}.note-body h3{margin:28px 0 14px;font:400 19px/1.3 'Helvetica Neue',Helvetica,Arial,sans-serif}
+.note-body section{margin:0;padding:0}.note-body ul,.note-body ol{padding-left:24px;margin:0 0 22px}.note-body li{margin-bottom:10px}.note-body a:focus-visible,summary:focus-visible,.table-scroll:focus-visible{outline:2px solid #e2231a;outline-offset:4px}
+.downloads{display:flex;flex-wrap:wrap;gap:12px 24px;margin:24px 0;font-size:16px}.download{text-underline-offset:4px}.note-body details{padding:14px 0;border-top:1px solid #d9d9d9}.note-body summary{cursor:pointer;font-size:16px}.note-body details p{margin:14px 0 0}.source-note,.small{font-size:15px;color:#6b6b6b}
+.technical .note-body{max-width:none}.prose{max-width:36em}.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-bottom:28px}.facts strong{display:block;font-size:32px;font-weight:400}.facts p{font-size:16px}.technical nav{display:flex;flex-wrap:wrap;gap:12px 24px;margin:0 0 30px;font-size:16px}
+.table-scroll{max-width:100%;overflow-x:auto;margin:24px 0}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;line-height:1.5}caption{text-align:left;font-size:17px;margin-bottom:14px}th,td{padding:12px 8px;border-bottom:1px solid #d9d9d9;vertical-align:top}thead th{border-top:1px solid #000;border-bottom:1px solid #000;font-weight:600}tbody th{font-weight:400;min-width:155px}.model{color:#6b6b6b}.numeric{white-space:nowrap;font-variant-numeric:tabular-nums}.ok{font-weight:600}
+.diagram{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:24px 0}.diagram p{font-size:16px}.callout{margin:24px 0}.callout p{margin:0}.skip{position:absolute;left:20px;top:-100px;background:#fff;padding:8px}.skip:focus{top:10px}
+@media(max-width:600px){.diagram{grid-template-columns:1fr}.facts{gap:12px}.facts p{font-size:14px}table{min-width:900px}}
+@media print{.site-header,.site-footer,.more,.downloads,.skip{display:none}.site-article{padding:0!important}.wrap{max-width:none}.note-body{max-width:36em}.table-scroll{overflow:visible}table{min-width:0;font-size:8pt}th,td{padding:6px 4px}tr{break-inside:avoid}a{text-decoration:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Skip to content</a>
+<div style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #000000; background: #ffffff; font-size: 17px; line-height: 1.55">
+<header class="site-header" style="padding: clamp(32px, 4vw, 56px) max(10vw, 20px) 0">
+<div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px 40px">
+<div>
+<a href="../../index.html" style="display: block; font-size: clamp(28px, 3vw, 40px); line-height: 1.1; font-weight: 300; color: #6b6b6b; text-decoration: none">Federico Block</a>
+<p style="margin: 8px 0 0; color: #6b6b6b">Innovation and AI. Media, marketing and technology.</p>
+</div>
+<p style="margin: 0; display: flex; gap: 20px; padding-top: 12px">
+<a class="ico" href="https://www.linkedin.com/in/federicoblock/" aria-label="LinkedIn" style="display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; color: #6b6b6b"><svg width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="LinkedIn"><rect x="0.75" y="0.75" width="22.5" height="22.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"></rect><text x="12" y="17" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="currentColor">in</text></svg></a>
+<a class="ico" href="https://github.com/fedeblock" aria-label="GitHub" style="display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; color: #6b6b6b"><svg width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="GitHub"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a>
+</p>
+</div>
+</header>
+<article class="site-article" style="padding: clamp(64px, 7vw, 104px) max(10vw, 20px) clamp(80px, 9vw, 136px)">
+<div class="wrap"><div class="rule"></div>
+<p style="margin:0 0 12px;color:#6b6b6b">Some of what I think.</p>
+<h1 style="margin: 0 0 24px; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-weight: 400; font-size: clamp(28px, 3vw, 40px); line-height: 1.15">Coding with a local model</h1>
+<p style="margin:0 0 40px;color:#6b6b6b;max-width:36em">25 November 2026 · <a href="../informe.html" lang="es" hreflang="es">Leer en español</a></p>
+<div class="note-body">
+<p class="intro">Having a capable model on your own computer gives you a margin of independence. We can keep a version that works for us and carry on using it even if the connection fails or the terms of a service change. With the environment set up, no call to a provider is needed to get each answer.</p>
+<p>I want that independence to come with the ability to do useful work. So I compared Pi and OpenCode with several local models on an improvement to an application: I wanted to see whether they could solve the assignment and pass the tests within a limited time.</p>
+<main id="contenido">
+<p id="recomendacion"><strong>Of the options tried, I would start with Pi with Qwen 3.8 27B adapted to Pi, served locally by Ollama.</strong> In the twenty-minute series, it solved the task and passed the agreed checks in both attempts. It took about ten minutes starting with the model unloaded and nine when it was already prepared. The later verification was done separately.</p>
+<p>It is the combination I would choose to continue testing on a machine similar to the one used. The sample is small: it helps decide the next step, but not establish what will work best on any project.</p>
+
+<section id="independencia"><h2>A tool that stays available</h2>
+<p>Once the model and dependencies are downloaded, it can work on local files and documents without a connection. Internet queries, new downloads and external services still need the network. Ollama lets you configure a <a href="https://docs.ollama.com/faq#how-do-i-disable-ollamas-cloud-features">local-only mode</a>.</p>
+<p>We can also keep documents inside our own machine if the rest of the tools work there. That autonomy includes taking care of installation, storage and the energy it consumes. It has its place in a prepper’s lab, as long as the electricity question has been solved.</p>
+</section>
+
+<section id="piezas"><h2>What each piece brings</h2>
+<p>The model, Qwen in this case, produces the answers. The agent lets it work on the project: read files, modify them and run the tests. In the comparison I used Pi and OpenCode, two agents operated from the terminal.</p>
+<p>Ollama loads the model on the computer and serves the agent’s requests. With this setup, the answers are computed on the machine itself.</p>
+<p>The choice of agent also affects the result. The same adapted Qwen that completed both attempts with Pi finished one of the two with OpenCode. In the other, exploring the project used up the time without leaving any changes.</p>
+<p>The model variant matters. Here Qwen <em>adapted to Pi</em> was used; downloading another version with a similar name does not reproduce the same conditions. The <a href="https://docs.ollama.com/integrations/pi">Ollama guide for Pi</a> explains how the two tools connect.</p>
+</section>
+
+<section id="usos"><h2>Beyond code</h2>
+<p>A local model can be useful for summarising documentation, extracting data from texts or preparing drafts. The <a href="https://huggingface.co/Qwen/Qwen3.8-27B">base Qwen model card</a> describes capabilities that go beyond programming. The adapted variant in this trial is aimed at working with Pi; its results in other uses need their own evaluation.</p>
+<p>One possibility is to query a document archive using RAG. The system looks for the passages related to the question and hands them to the model so it can prepare the answer from them. Search and generation can both run locally, with the documents already available. Ollama publishes an <a href="https://ollama.com/blog/embedding-models">example of that path</a>; the search has to be set up, downloading the model is not enough.</p>
+<p>Its ability to program can also help us build those tools. A search engine for a collection of manuals, a way of relating scattered notes or a small automation are projects we could put to it. It can help explore solutions we had not considered and turn one of them into a prototype we can try. These are possibilities for continuing the lab; what I evaluated here is a coding task.</p>
+</section>
+
+<section id="prueba"><h2>A small task, with checks</h2>
+<p>The assignment was to complete sending files by email from an existing application. Part of the function was already done. Error handling had to be completed, and the problems that kept the project’s checks from passing had to be solved.</p>
+<p>Pi with Inkling 2 Mini got the email case to pass in both attempts. However, it kept earlier type and publication errors. Pi with adapted Qwen also solved those problems and closed the delivery within the time limit. That difference is the one that weighs in my recommendation.</p>
+<p>OpenCode with adapted Qwen is an alternative I would try if you already work with that agent: it completed the task in the attempt with the model loaded. With Ripple Preview, all four fifteen-minute attempts ended without a complete delivery. OpenCode with Inkling saved no changes in either of its two attempts; one also suffered a communication problem.</p>
+<p>In total there were sixteen runs on one task, in two series of fifteen and twenty minutes. The series used different models and configurations, so the differences cannot be attributed only to the time available. Known failures persisted in other browser tests, documented in the annex.</p>
+</section>
+
+<section id="alcance"><h2>The capability that matters</h2>
+<p>For the setup to be useful, it has to be able to take on assignments comparable in scope to the ones we give the large models. In programming, that includes understanding part of the project, modifying several files and checking the result. The chosen combination completed one of those assignments with a real feature, on code that already existed.</p>
+<p>That is what this test allows me to claim. I did not include the large models in the comparison, so it does not measure whether it matches their quality, speed or reliability. It does show a concrete capability we can have available at home and keep building on.</p>
+</section>
+
+<section id="ordenador"><h2>What hardware you need</h2>
+<p>The model version used takes about 28.6 GB on disk. During one of the preparations, Ollama reported about 32.1 GB in memory. On top of that you have to leave resources for the operating system, the agent and the application.</p>
+<p>If you already have an Apple Silicon Mac with 64 GB of unified memory or more, it seems to me a reasonable configuration to try. It is an indicative margin based on the observed consumption: I did not compare machines to establish a minimum or to estimate how times would change.</p>
+<p>With 16, 24 or 32 GB I would look for a smaller model or a more compressed version. That combination would need its own check; this trial does not allow me to recommend a specific variant for those machines.</p>
+<p>On a PC with a dedicated graphics card you would have to check how much model fits in its memory and what performance the whole offers. The results from this Mac cannot be carried over directly to that hardware.</p>
+<p>Context also consumes memory: the material the model can keep in mind at once, including files and conversation. Enlarging it increases the resources needed. The <a href="https://docs.ollama.com/context-length">Ollama documentation on context</a> explains how to review that setting.</p>
+<p>The download tested is on the <a href="https://huggingface.co/harness-hub/Qwen3.8-27B-pi-adapted-GGUF">model card for Qwen adapted to Pi, in Q8_0 format</a>. The 32.1 GB come from the local log of the test; they are neither an official specification nor a measurement of peak consumption.</p>
+</section>
+
+<section id="empezar"><h2>How I would start trying it</h2>
+<p>I would choose a familiar project and a bounded task, with a result that is easy to check. It is best to work on a copy and run the tests before starting, to tell the failures that already existed apart from those the change might introduce.</p>
+<p>To follow the recommended combination, I would connect Pi to the Qwen variant indicated through Ollama. The model card also describes a direct route with llama.cpp. They are different ways of serving it; in both cases I would check that the agent is using the intended model.</p>
+<p>After the run, I would review the modified files and repeat the checks. If the result is correct, I would try another task before extending the setup. That way you can judge whether the combination is useful on your own project.</p>
+<p>The instructions are in the <a href="https://docs.ollama.com/integrations/pi">guide to Pi with Ollama</a> and on the <a href="https://huggingface.co/harness-hub/Qwen3.8-27B-pi-adapted-GGUF">model card</a>. Those links cover the current installation; the versions used in the trial are listed in the annex.</p>
+</section>
+
+<section id="profundizar"><h2>Results and method</h2>
+<p>The <a href="detalle-tecnico.html">technical report</a> gathers the sixteen runs, the times, the checks and the incidents. It includes the attempts that ran out of time, the application’s earlier failures and a check that was repeated without modifying the code.</p>
+<div class="downloads"><a class="download" href="../resultados.csv" download>Download the data as CSV</a><a class="download" href="../resultados.json" download>Download the data as JSON</a></div>
+<details><summary>What counts as a verified delivery</summary><p>The agent had to close within the time limit and the code had to pass types, unit tests, the official suite and the isolated email case. The latter used a mock server: the recipient, the attachment and the response to errors were checked. Arrival in a real mailbox was not verified. The annex separates the known failures of other browser tests.</p></details>
+<details><summary>What warming up the model means</summary><p>Loading it before starting to time the agent’s work. In a cold start, Ollama did not have it loaded; the computer was not restarted and no caches were cleared. Warming up did not always improve the result: in the fifteen-minute series, Pi with unadapted Qwen finished from cold and failed with the model already loaded. One attempt per condition does not allow the difference to be attributed to that setting.</p></details>
+<details><summary>Scope of the recommendation</summary><p>The choice refers to the combinations tried and to that task. The two series changed models, formats and time budget; they do not allow isolating what produced the differences between them. The minimum hardware requirement was not measured either. The 64 GB are a guide for leaving some margin based on the consumption recorded.</p></details>
+
+<h3>Documentation</h3>
+<ul class="source-list"><li><a href="https://docs.ollama.com/integrations/pi">Ollama: Pi integration</a>, to connect the agent and the server.</li><li><a href="https://huggingface.co/harness-hub/Qwen3.8-27B-pi-adapted-GGUF">Model card for the model adapted to Pi</a>, to identify the variant and its limits.</li><li><a href="https://docs.ollama.com/context-length">Ollama: context and memory</a>, to fit the setup to the resources available.</li><li><a href="https://docs.ollama.com/faq#how-do-i-disable-ollamas-cloud-features">Ollama: running local-only</a>.</li><li><a href="https://huggingface.co/Qwen/Qwen3.8-27B">Base Qwen model card</a>, to distinguish its general capabilities from those of the variant tested.</li><li><a href="https://ollama.com/blog/embedding-models">Ollama: example of search and generation with documents</a>, as a reference for how RAG works.</li></ul>
+<p class="source-note">Documentation consulted on 25 November 2026. The links explain the current setup; the results and versions of the trial are listed in the annex.</p>
+</section>
+</main>
+</div>
+<p style="margin: 40px 0 0; text-align: right"><a class="more" href="../../pienso.html" aria-label="Back to Some of what I think (in Spanish)"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 14h11M15 10l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></p>
+</div>
+</article>
+<footer class="site-footer" style="padding: 0 max(10vw, 20px) 40px"><div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: #6b6b6b"><span>Federico Block, Madrid.</span><a href="../../agents.md" style="color: #6b6b6b">agents.md</a></div></footer>
+</div>
+</body>
+</html>

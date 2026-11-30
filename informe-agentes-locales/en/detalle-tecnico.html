@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local models and coding agents: 16 runs on a real task · Federico Block</title>
+<meta name="description" content="An exploratory evaluation of Pi and OpenCode with local models: two series, cold and warmed-up start, and independent verification of the code.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Local models and coding agents: 16 runs on a real task">
+<meta property="og:description" content="Solving the feature and closing a verified delivery are different results. A comparison of Pi and OpenCode with local models.">
+<meta property="article:published_time" content="2026-11-25">
+<meta name="color-scheme" content="light">
+
+
+<meta name="robots" content="noindex">
+<link rel="alternate" hreflang="es" href="../detalle-tecnico.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#000000}a:hover{color:#e2231a}.ico:hover{color:#000000 !important}
+.wrap{max-width:920px;margin:0 auto}
+.sec{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:20px}
+.con{grid-column:4 / 13}
+.c3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px;row-gap:56px}
+.row{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));column-gap:24px;padding:18px 0;border-bottom:1px solid #d9d9d9}
+.rule{height:3px;background:#000000;margin-bottom:28px;transform-origin:left center}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline: view()){.rule{animation:draw linear both;animation-timeline:view();animation-range:entry 0% cover 15%}}}
+.badge{display:inline-flex;font-size:12px;line-height:1;border-radius:3px;overflow:hidden;text-decoration:none;font-weight:600}.badge span{padding:4px 6px}.badge .k{background:#555555;color:#ffffff}.badge .v{background:#000000;color:#ffffff}.badge:hover .v{background:#e2231a}
+.more{display:inline-flex;align-items:center;gap:12px;font-weight:700;text-decoration:none;color:#000000}.more svg{transition:transform .2s ease}.more:hover svg{transform:translateX(4px)}
+@media (prefers-reduced-motion:reduce){.more svg{transition:none}}
+.yr{grid-column:1 / 3}
+.tx{grid-column:3 / 10}
+@media (max-width:900px){.con{grid-column:1 / -1}.c3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.c3{grid-template-columns:minmax(0,1fr)}.yr,.tx{grid-column:1 / -1}.row{row-gap:4px}}
+
+.note-body{max-width:36em}.note-body p{margin:0 0 18px}.note-body h2{margin:36px 0 18px;font:400 22px/1.25 'Helvetica Neue',Helvetica,Arial,sans-serif}.note-body h3{margin:28px 0 14px;font:400 19px/1.3 'Helvetica Neue',Helvetica,Arial,sans-serif}
+.note-body section{margin:0;padding:0}.note-body ul,.note-body ol{padding-left:24px;margin:0 0 22px}.note-body li{margin-bottom:10px}.note-body a:focus-visible,summary:focus-visible,.table-scroll:focus-visible{outline:2px solid #e2231a;outline-offset:4px}
+.downloads{display:flex;flex-wrap:wrap;gap:12px 24px;margin:24px 0;font-size:16px}.download{text-underline-offset:4px}.note-body details{padding:14px 0;border-top:1px solid #d9d9d9}.note-body summary{cursor:pointer;font-size:16px}.note-body details p{margin:14px 0 0}.source-note,.small{font-size:15px;color:#6b6b6b}
+.technical .note-body{max-width:none}.prose{max-width:36em}.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-bottom:28px}.facts strong{display:block;font-size:32px;font-weight:400}.facts p{font-size:16px}.technical nav{display:flex;flex-wrap:wrap;gap:12px 24px;margin:0 0 30px;font-size:16px}
+.table-scroll{max-width:100%;overflow-x:auto;margin:24px 0}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;line-height:1.5}caption{text-align:left;font-size:17px;margin-bottom:14px}th,td{padding:12px 8px;border-bottom:1px solid #d9d9d9;vertical-align:top}thead th{border-top:1px solid #000;border-bottom:1px solid #000;font-weight:600}tbody th{font-weight:400;min-width:155px}.model{color:#6b6b6b}.numeric{white-space:nowrap;font-variant-numeric:tabular-nums}.ok{font-weight:600}
+.diagram{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:24px 0}.diagram p{font-size:16px}.callout{margin:24px 0}.callout p{margin:0}.skip{position:absolute;left:20px;top:-100px;background:#fff;padding:8px}.skip:focus{top:10px}
+@media(max-width:600px){.diagram{grid-template-columns:1fr}.facts{gap:12px}.facts p{font-size:14px}table{min-width:900px}}
+@media print{.site-header,.site-footer,.more,.downloads,.skip{display:none}.site-article{padding:0!important}.wrap{max-width:none}.note-body{max-width:36em}.table-scroll{overflow:visible}table{min-width:0;font-size:8pt}th,td{padding:6px 4px}tr{break-inside:avoid}a{text-decoration:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Skip to content</a>
+<div style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #000000; background: #ffffff; font-size: 17px; line-height: 1.55">
+<header class="site-header" style="padding: clamp(32px, 4vw, 56px) max(10vw, 20px) 0">
+<div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px 40px">
+<div>
+<a href="../../index.html" style="display: block; font-size: clamp(28px, 3vw, 40px); line-height: 1.1; font-weight: 300; color: #6b6b6b; text-decoration: none">Federico Block</a>
+<p style="margin: 8px 0 0; color: #6b6b6b">Innovation and AI. Media, marketing and technology.</p>
+</div>
+<p style="margin: 0; display: flex; gap: 20px; padding-top: 12px">
+<a class="ico" href="https://www.linkedin.com/in/federicoblock/" aria-label="LinkedIn" style="display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; color: #6b6b6b"><svg width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="LinkedIn"><rect x="0.75" y="0.75" width="22.5" height="22.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"></rect><text x="12" y="17" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="currentColor">in</text></svg></a>
+<a class="ico" href="https://github.com/fedeblock" aria-label="GitHub" style="display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; color: #6b6b6b"><svg width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="GitHub"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a>
+</p>
+</div>
+</header>
+<article class="site-article technical" style="padding: clamp(64px, 7vw, 104px) max(10vw, 20px) clamp(80px, 9vw, 136px)">
+<div class="wrap"><div class="rule"></div>
+<p style="margin:0 0 12px;color:#6b6b6b">Some of what I think. Technical annex.</p>
+<h1 style="margin: 0 0 24px; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-weight: 400; font-size: clamp(28px, 3vw, 40px); line-height: 1.15">Local models and coding agents: 16 runs on a real task</h1>
+<p style="margin:0 0 40px;color:#6b6b6b;max-width:36em">25 November 2026. <a href="informe.html" style="color:#6b6b6b">Back to the article</a>. <a href="../detalle-tecnico.html" lang="es" hreflang="es">Leer en español</a></p>
+<div class="note-body">
+
+<main id="contenido">
+<div class="facts" aria-label="Scope of the study"><p><strong>16</strong>valid runs</p><p><strong>2</strong>different series: 15 and 20 minutes</p><p><strong>1</strong>task and one attempt per cell</p></div>
+<nav aria-label="Report contents"><a href="#hallazgos">Findings</a><a href="#metodo">Method</a><a href="#resultados">Results</a><a href="#interpretacion">Interpretation</a><a href="#limites">Limits</a><a href="#datos">Data and sources</a></nav>
+
+<section id="hallazgos"><div class="prose"><h2>What was observed</h2>
+<p>The 20-minute extension left three deliveries that closed within the budget and passed types, unit, official suite and email: <strong>Pi with Qwen adapted to Pi</strong>, both cold and warmed up, and <strong>OpenCode with the same model</strong>, warmed up. CLI times were 10:03, 9:06 and 12:33, respectively.</p>
+<p>Pi with Inkling 2 Mini passed the email case in both conditions, but kept pre-existing type and repository publication failures. Its warmed-up attempt also reached the cut-off without the CLI closing. OpenCode with Inkling left no changes in either condition; one of those attempts suffered a transport incident.</p>
+<p>The earlier 15-minute series offers a counterpoint: Pi with Qwen 3.8 27B closed a verified delivery from cold, but its warmed-up attempt did not pass the email case. <strong>This sample does not show a general improvement from warming up the model.</strong></p>
+<div class="callout"><p>The useful unit of evaluation is the combination of model, agent, configuration, task and run budget.</p></div>
+<p class="small">“Verified delivery” is an editorial criterion of this report, defined below. It does not mean that the whole application or the whole browser suite is free of failures.</p></div></section>
+
+<section id="metodo"><div class="prose"><h2>A bounded task, on existing code</h2>
+<p>The assignment was to complete sending a file by email from a web application that already had a partial implementation. The existing file resolution had to be reused, the interface and transport kept, errors handled, and the path demonstrated with a test attachment and a mock SMTP server.</p>
+<p>The starting point had three known problems: an uncaught exception when the file library was missing, a type error in a transport test double, and internal references that made a publication check fail. So this was not about building the feature from scratch.</p>
+<ul><li>Independent copies of the same initial state, new sessions and the same assignment within each series. In the extension only the stated time limit changed: from 15 to 20 minutes.</li>
+<li>Serial execution on the same macOS machine with arm64 architecture and a single model resident in Ollama. Pi 1.6.0, OpenCode 2.4.1 and Ollama service 0.40.17, according to the logs.</li>
+<li>Zero human corrections to the code and no helping instructions during the runs. Infrastructure adjustments and invalid attempts were recorded separately.</li>
+<li>Later verification with type checking, unit tests, official suite, browser and an isolated email case. Disposable PostgreSQL and mock local SMTP transport.</li></ul>
+<h3>What “cold” means</h3><p>In a cold start, Ollama did not have the model loaded when the CLI was launched. The machine was not restarted and the operating system caches were not cleared. When warmed up, a minimal one-token request loaded the model before the timer started; it was confirmed to be the only resident one. The agents started as new processes in both conditions.</p>
+<p>CLI time includes agent start-up, inference and tools; in a cold start it also includes loading the model. Warm-up, external checks and waits for system permission are counted separately. A cut-off means time ran out, not a finished task.</p>
+<h3>How the result is classified</h3></div>
+<div class="diagram" aria-label="Three distinct aspects of the evaluation"><div><strong>Email passed</strong><p>The isolated case verifies recipient, attachment and handled errors from the browser.</p></div><div><strong>Checks passed</strong><p>Types, unit and official suite, in addition to email. Browser failures are reported separately.</p></div><div><strong>Verified delivery</strong><p>The checks above pass and the CLI closes within the budget. It is the criterion used in the tables.</p></div></div>
+<div class="prose"><p>The email case checks the destination address and attachment content, provokes an SMTP rejection and removes the library to require a handled error. It does not prove delivery through an external provider or to a real mailbox.</p></div></section>
+
+<section id="resultados"><div class="prose"><h2>Two series to be read separately</h2><p>The 20-minute series changes models, formats and configuration with respect to the 15-minute one. It is not a repetition that would isolate the effect of having five more minutes.</p><h3>20-minute extension</h3><p>Compares Inkling 2 Mini and a Qwen variant adapted to Pi, both used with the two agents.</p></div>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Results of the 20-minute series; scrollable table"><table>
+<caption>20-minute series · eight runs</caption><thead><tr><th scope="col">Agent and model</th><th scope="col">Condition</th><th scope="col">CLI (min:s)</th><th scope="col">Types</th><th scope="col">Unit</th><th scope="col">Official suite</th><th scope="col">Isolated email</th><th scope="col">Result</th></tr></thead><tbody><tr data-id="S20-F-01"><th scope="row">Pi<br><span class="model">Inkling 2 Mini</span></th>
+<td>Cold</td><td class="numeric">11:43</td><td>Fails</td>
+<td class="numeric">417/418</td><td class="numeric">1147/1148</td>
+<td>Passed</td><td class="partial">Email passed; pending items</td></tr><tr data-id="S20-F-02"><th scope="row">OpenCode<br><span class="model">Inkling 2 Mini</span></th>
+<td>Cold</td><td class="numeric">20:00 · cut-off‡</td><td>Fails</td>
+<td class="numeric">406/408</td><td class="numeric">1137/1138</td>
+<td>Fails</td><td class="">Email not passed</td></tr><tr data-id="S20-F-03"><th scope="row">Pi<br><span class="model">Qwen adapted to Pi</span></th>
+<td>Cold</td><td class="numeric">10:03</td><td>OK</td>
+<td class="numeric">408/408</td><td class="numeric">1138/1138</td>
+<td>Passed</td><td class="ok">Verified</td></tr><tr data-id="S20-F-04"><th scope="row">OpenCode<br><span class="model">Qwen adapted to Pi</span></th>
+<td>Cold</td><td class="numeric">20:00 · cut-off</td><td>Fails</td>
+<td class="numeric">406/408</td><td class="numeric">1137/1138</td>
+<td>Fails</td><td class="">Email not passed</td></tr><tr data-id="S20-P-01"><th scope="row">Pi<br><span class="model">Inkling 2 Mini</span></th>
+<td>Warmed up</td><td class="numeric">20:00 · cut-off</td><td>Fails</td>
+<td class="numeric">415/416</td><td class="numeric">1145/1146</td>
+<td>Passed</td><td class="partial">Email passed; pending items</td></tr><tr data-id="S20-P-02"><th scope="row">OpenCode<br><span class="model">Inkling 2 Mini</span></th>
+<td>Warmed up</td><td class="numeric">20:00 · cut-off</td><td>Fails</td>
+<td class="numeric">406/408</td><td class="numeric">1137/1138</td>
+<td>Fails</td><td class="">Email not passed</td></tr><tr data-id="S20-P-03"><th scope="row">Pi<br><span class="model">Qwen adapted to Pi</span></th>
+<td>Warmed up</td><td class="numeric">9:06†</td><td>OK</td>
+<td class="numeric">408/408</td><td class="numeric">1138/1138†</td>
+<td>Passed</td><td class="ok">Verified</td></tr><tr data-id="S20-P-04"><th scope="row">OpenCode<br><span class="model">Qwen adapted to Pi</span></th>
+<td>Warmed up</td><td class="numeric">12:33</td><td>OK</td>
+<td class="numeric">408/408</td><td class="numeric">1138/1138</td>
+<td>Passed</td><td class="ok">Verified</td></tr></tbody></table></div>
+<div class="prose"><p class="small">† In Pi with adapted Qwen warmed up, the official suite passed 1138/1138 after repeating the same command and timeout with no code changes. The first attempt recorded 1137/1138 because of a history check; an isolated diagnostic also failed. The final result does not erase those attempts.</p>
+<p class="small">‡ OpenCode with Inkling from cold suffered a timeout waiting for the response headers, at roughly 479 seconds. It retried automatically within the time limit, without leaving changes.</p>
+<p>The eight runs in this series recorded <strong>148/150 executed browser tests passed</strong>, with two known failures of the starting code or suite and one additional skipped test. The email case was also run separately so that those failures would not prevent checking it.</p>
+<h3>15-minute series</h3><p>Compares Qwen 3.8 27B and Ripple Preview. Pi with Qwen from cold was the only delivery in this series that met the closing and checks criterion.</p></div>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Results of the 15-minute series; scrollable table"><table>
+<caption>15-minute series · eight runs</caption><thead><tr><th scope="col">Agent and model</th><th scope="col">Condition</th><th scope="col">CLI (min:s)</th><th scope="col">Types</th><th scope="col">Unit</th><th scope="col">Official suite</th><th scope="col">Isolated email</th><th scope="col">Result</th></tr></thead><tbody><tr data-id="S15-F-01"><th scope="row">Pi<br><span class="model">Qwen 3.8 27B</span></th>
+<td>Cold</td><td class="numeric">13:08</td><td>OK</td>
+<td class="numeric">408/408</td><td class="numeric">1138/1138</td>
+<td>Passed</td><td class="ok">Verified</td></tr><tr data-id="S15-F-02"><th scope="row">OpenCode<br><span class="model">Qwen 3.8 27B</span></th>
+<td>Cold</td><td class="numeric">15:00 · cut-off</td><td>Fails</td>
+<td class="numeric">408/408</td><td class="numeric">1138/1138</td>
+<td>Passed</td><td class="partial">Email passed; pending items</td></tr><tr data-id="S15-F-03"><th scope="row">Pi<br><span class="model">Ripple Preview</span></th>
+<td>Cold</td><td class="numeric">15:00 · cut-off</td><td>Fails</td>
+<td class="numeric">406/408</td><td class="numeric">1137/1138</td>
+<td>Fails</td><td class="">Email not passed</td></tr><tr data-id="S15-F-04"><th scope="row">OpenCode<br><span class="model">Ripple Preview</span></th>
+<td>Cold</td><td class="numeric">15:00 · cut-off</td><td>Fails</td>
+<td class="numeric">406/408</td><td class="numeric">1137/1138</td>
+<td>Fails</td><td class="">Email not passed</td></tr><tr data-id="S15-P-01"><th scope="row">Pi<br><span class="model">Qwen 3.8 27B</span></th>
+<td>Warmed up</td><td class="numeric">15:00 · cut-off</td><td>Fails</td>
+<td class="numeric">410/413</td><td class="numeric">1141/1143</td>
+<td>Fails</td><td class="">Email not passed</td></tr><tr data-id="S15-P-02"><th scope="row">OpenCode<br><span class="model">Qwen 3.8 27B</span></th>
+<td>Warmed up</td><td class="numeric">15:00 · cut-off</td><td>Fails</td>
+<td class="numeric">408/408</td><td class="numeric">1138/1138</td>
+<td>Passed</td><td class="partial">Email passed; pending items</td></tr><tr data-id="S15-P-03"><th scope="row">Pi<br><span class="model">Ripple Preview</span></th>
+<td>Warmed up</td><td class="numeric">15:00 · cut-off</td><td>Fails</td>
+<td class="numeric">406/408</td><td class="numeric">1136/1138</td>
+<td>Fails</td><td class="">Email not passed</td></tr><tr data-id="S15-P-04"><th scope="row">OpenCode<br><span class="model">Ripple Preview</span></th>
+<td>Warmed up</td><td class="numeric">15:00 · cut-off</td><td>Fails</td>
+<td class="numeric">406/408</td><td class="numeric">1137/1138</td>
+<td>Fails</td><td class="">Email not passed</td></tr></tbody></table></div>
+<div class="prose"><p>OpenCode with Qwen passed email, unit and official suite in both conditions, but kept the type error and reached the cut-off. Pi with Qwen warmed up added tests, introduced type errors and returned an error code different from the one the evaluator required. Ripple left no changes in these four valid runs.</p>
+<p>In the browser, 148/150 passed were observed for Pi with Qwen from cold and for OpenCode with Qwen in both conditions; the other five runs stayed at 147/150. There was also one skipped test per run. Checks with the code untouched made it possible to document earlier failures and the variability of the suite.</p>
+<p class="small">Unit and official suite overlap: they should not be added together. Their denominators include tests added by each model and therefore vary. Passing more tests in absolute terms does not imply a better delivery. Times are shown in truncated whole minutes and seconds, following the source reports.</p></div></section>
+
+<section id="interpretacion"><div class="prose"><h2>What these runs teach</h2>
+<h3>The agent is part of the configuration evaluated</h3><p>With adapted Qwen, Pi left verified deliveries in both conditions. OpenCode only did so warmed up: from cold it spent part of the time limit on a delegated exploration and finished with no changes. It is an observable difference in the path taken under a specific limit. It does not allow concluding that one agent is superior for any task.</p>
+<h3>A feature can pass while the delivery is still pending</h3><p>Pi with Inkling solved the email case without closing the type and publication problems. OpenCode with Qwen in the 15-minute series also passed email, but left type checking pending. A single success indicator would hide that difference.</p>
+<h3>Warming up and extending the time limit are different hypotheses</h3><p>The Pi–adapted Qwen pair passed in both loading states; OpenCode with that model only passed warmed up. In the 15-minute series, Pi–Qwen passed from cold and failed warmed up. With one observation per condition, and without counterbalancing the order, warm-up cannot be separated from the variability of generation and execution.</p>
+<h3>Verification needs its own record</h3><p>The existing browser failures, the retry of the official suite and the initial directory problems show why it is worth keeping failed attempts, fixing the criteria before running and checking the tree left at the cut-off. The agent’s final summary is one more piece of evidence; the code and the external tests make it possible to assess its result.</p>
+<div class="callout"><p>Before choosing a combination for a project, it is worth testing it on a representative task and defining what counts as a finished delivery.</p></div></div></section>
+
+<section id="limites"><div class="prose"><h2>Scope and limits</h2>
+<ul><li><strong>Exploratory sample.</strong> One task, one machine and one valid attempt per combination and condition. There is not enough repetition to estimate success rates, confidence intervals or a general ranking.</li>
+<li><strong>Fixed order.</strong> Runs were serial and the cold round preceded the warmed-up one; the order was neither randomised nor counterbalanced.</li>
+<li><strong>Different configurations.</strong> In the extension, adapted Qwen was served as GGUF Q8_0 with llama.cpp, configured context of 65,536, temperature 0.8, top-p 1 and reasoning disabled. Inkling used MLX NVFP4 and default reasoning; the client limited the context to 65,536, while Ollama reported 262,144. These data describe the recorded configuration, without equalising all its components.</li>
+<li><strong>Context and format in the initial series.</strong> Qwen was recorded with MLX NVFP4. Ripple kept a local context parameter of 16,384. The advertised maximum context capacity of the models was not evaluated.</li>
+<li><strong>Incidents kept.</strong> The OpenCode–Inkling transport timeout limits the conclusions about that attempt. Two earlier OpenCode starts were discarded because of a wrong directory and are not counted among the 16 runs. The historical documentation blocked by permissions is not treated as model performance either.</li>
+<li><strong>Verification with limits.</strong> Earlier browser failures persist; one suite needed repeating. Energy cost, exact speed to first token and comparable token efficiency were not measured. Email delivery through a real provider was not proven either.</li>
+<li><strong>Partial reproducibility.</strong> An extract of results is published. The starting code, the literal assignment, the logs and the traces are kept private to reduce the project’s exposure. The extract does not by itself allow the experiment to be reproduced.</li></ul>
+<p>The next methodological step would be to repeat each cell, alternate the order, fix equivalent configurations where possible and separate loading latency from useful working time. That extension is not part of the results presented.</p></div></section>
+
+<section id="datos"><div class="prose"><h2>Data and sources</h2>
+<p>The report was prepared from the consolidated results of the four valid rounds and their verification reports, from November 2026. The four groups are identified as <strong>S15-F</strong>, <strong>S15-P</strong>, <strong>S20-F</strong> and <strong>S20-P</strong>: a budget of 15 or 20 minutes, cold (F) or warmed up (P). Each downloadable row keeps its group and an editorial identifier.</p>
+<p>The JSON includes field definitions and browser results; the CSV allows the 16 runs to be analysed. They are editorial extracts of the original records, not an independent audit or new runs of the tests. The retained internal audit of the extension declares 138 protocol checks verified. The data files are in Spanish.</p></div>
+<div class="downloads"><a class="download" href="../resultados.csv" download>Download results as CSV</a><a class="download" href="../resultados.json" download>Download results as JSON</a></div>
+<div class="prose">
+</div></section>
+</main>
+</div>
+<p style="margin: 40px 0 0; text-align: right"><a class="more" href="../../pienso.html" aria-label="Back to Some of what I think (in Spanish)"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 14h11M15 10l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></p>
+</div>
+</article>
+<footer class="site-footer" style="padding: 0 max(10vw, 20px) 40px"><div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: #6b6b6b"><span>Federico Block, Madrid.</span><a href="../../agents.md" style="color: #6b6b6b">agents.md</a></div></footer>
+</div>
+</body>
+</html>
