@@ -1,0 +1,9 @@
+suite,model,quantization,runs,solved,solved_final_file,ci95_low,ci95_high,median_seconds_to_first_pass,median_output_tokens_per_second,output_tokens_per_solved,total_series_seconds
+codegolf-js,qwen4-bench:35b-a3b-nvfp4,nvfp4,30,21,21,0.521,0.833,22,48.5,17548,10934
+codegolf-js,inkling-bench:26b-a5b,nvfp4,30,25,25,0.664,0.927,93,39.2,15750,17656
+codegolf-js,qwen38-adaptado-bench:q8_0,Q8_0,30,25,25,0.664,0.927,106,17.8,8982,17764
+codegolf-js,qwen38-bench:27b-mlx,nvfp4,30,23,23,0.591,0.882,49,32.1,8162,9783
+polyglot-js,qwen4-bench:35b-a3b-nvfp4,nvfp4,48,6,6,0.059,0.247,77,50.1,84644,11275
+polyglot-js,inkling-bench:26b-a5b,nvfp4,48,5,4,0.045,0.222,195,37.9,107523,16280
+polyglot-js,qwen38-adaptado-bench:q8_0,Q8_0,48,14,14,0.182,0.432,140,17.6,17727,15019
+polyglot-js,qwen38-bench:27b-mlx,nvfp4,48,13,13,0.166,0.41,38,32.2,20301,8688
