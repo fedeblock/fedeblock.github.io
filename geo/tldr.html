@@ -25,7 +25,13 @@ mark{background:linear-gradient(transparent 60%, #FFE36B 60%);color:inherit;padd
 .tldr b{display:block;margin-bottom:4px}
 .serie{margin:0 0 18px;padding-left:1.4em}
 .serie li{margin:0 0 6px}
-.src{margin:0;padding-left:1.2em;font-size:14px;color:#3d3d3d}
+.src{margin:0;padding-left:1.6em;font-size:14px;color:#3d3d3d}
+.src li:target{background:#fff6c7}
+.src .back{text-decoration:none;color:#6b6b6b}
+.fn{font-size:.7em;line-height:0;margin-left:1px}
+.fn a{text-decoration:none;color:#e2231a;font-weight:700;padding:0 1px}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .src li{margin:0 0 6px}
 </style>
 </head>
@@ -53,12 +59,12 @@ mark{background:linear-gradient(transparent 60%, #FFE36B 60%);color:inherit;padd
 
 <h2>TL;DR</h2>
 <ul class="tldr">
-<li><b>Lo que funciona es lo de siempre.</b> Que los buscadores puedan rastrear e indexar tu sitio, contenido propio que aporte algo que no está en todas partes, y que otros hablen de ti con motivo. Google lo dice sin rodeos en su guía oficial: optimizar para su búsqueda con IA <mark>sigue siendo SEO</mark>.</li>
-<li><b>La evidencia de los trucos es débil.</b> El paper que bautizó el GEO (KDD 2024) habló de mejoras de hasta un 40% en un entorno de laboratorio. Cuando otro equipo repitió esos métodos con varios competidores a la vez (C-SEO Bench, NeurIPS 2025), concluyó que la mayoría son, en sus palabras, en gran medida ineficaces, y que las ganancias tienden a cero cuando todos los usan. Lo que sí movía la aguja era que el documento se recuperase primero: el ranking de siempre.</li>
-<li><b>Tres mitos.</b> El llms.txt: Google no lo usa y, según Ahrefs, el 97% de esos archivos no recibió ni una petición en un mes. El schema como palanca para que te citen: Ahrefs siguió 1.885 páginas que lo añadieron, con grupo de control, y no encontró aumento. Y trocear el contenido «para la IA»: Google dice que no hace falta.</li>
-<li><b>La trampa.</b> Las listas de «los mejores X» en las que tu marca sale primera. Funcionaron durante un tiempo. Lily Ray analizó 100 búsquedas B2B: cuando AI Overviews citaba la lista de una marca, <mark>dejaba a esa marca fuera de la recomendación el 69% de las veces</mark>. Y desde el 15 de mayo de 2026 Google considera spam intentar manipular las respuestas de su IA.</li>
-<li><b>Lo que nadie puede prometer es una posición.</b> Un estudio de la Universidad de St. Gallen mide que cerca del 65% de las fuentes citadas cambia de un día para otro. La visibilidad en una IA es una probabilidad, y se mide con muchas repeticiones, no con una captura.</li>
-<li><b>La única visibilidad garantizada se paga.</b> ChatGPT muestra anuncios, etiquetados, desde febrero de 2026, y OpenAI se compromete a que no influyen en las respuestas. Perplexity probó la publicidad y la abandonó por miedo a perder la confianza de sus usuarios.</li>
+<li><b>Lo que funciona es lo de siempre.</b> Que los buscadores puedan rastrear e indexar tu sitio, contenido propio que aporte algo que no está en todas partes, y que otros hablen de ti con motivo. Google lo dice sin rodeos en su guía oficial: optimizar para su búsqueda con IA <mark>sigue siendo SEO</mark><sup class="fn"><a href="#n1" id="r1" aria-label="Nota 1">1</a></sup>.</li>
+<li><b>La evidencia de los trucos es débil.</b> El paper que bautizó el GEO (KDD 2024) habló de mejoras de hasta un 40% en un entorno de laboratorio<sup class="fn"><a href="#n2" id="r2" aria-label="Nota 2">2</a></sup>. Cuando otro equipo repitió esos métodos con varios competidores a la vez (C-SEO Bench, NeurIPS 2025), concluyó que la mayoría son, en sus palabras, en gran medida ineficaces, y que las ganancias tienden a cero cuando todos los usan<sup class="fn"><a href="#n3" id="r3" aria-label="Nota 3">3</a></sup>. Lo que sí movía la aguja era que el documento se recuperase primero: el ranking de siempre.</li>
+<li><b>Tres mitos.</b> El llms.txt: Google no lo usa y, según Ahrefs, el 97% de esos archivos no recibió ni una petición en un mes<sup class="fn"><a href="#n4" id="r4" aria-label="Nota 4">4</a></sup>. El schema como palanca para que te citen: Ahrefs siguió 1.885 páginas que lo añadieron, con grupo de control, y no encontró aumento<sup class="fn"><a href="#n5" id="r5" aria-label="Nota 5">5</a></sup>. Y trocear el contenido «para la IA»: Google dice que no hace falta<sup class="fn"><a href="#n1" aria-label="Nota 1">1</a></sup>.</li>
+<li><b>La trampa.</b> Las listas de «los mejores X» en las que tu marca sale primera. Funcionaron durante un tiempo. Lily Ray analizó 100 búsquedas B2B: cuando AI Overviews citaba la lista de una marca, <mark>dejaba a esa marca fuera de la recomendación el 69% de las veces</mark><sup class="fn"><a href="#n6" id="r6" aria-label="Nota 6">6</a></sup>. Y desde el 15 de mayo de 2026 Google considera spam intentar manipular las respuestas de su IA<sup class="fn"><a href="#n7" id="r7" aria-label="Nota 7">7</a></sup>.</li>
+<li><b>Lo que nadie puede prometer es una posición.</b> Un estudio de la Universidad de St. Gallen mide que cerca del 65% de las fuentes citadas cambia de un día para otro<sup class="fn"><a href="#n8" id="r8" aria-label="Nota 8">8</a></sup>. La visibilidad en una IA es una probabilidad, y se mide con muchas repeticiones, no con una captura.</li>
+<li><b>La única visibilidad garantizada se paga.</b> ChatGPT muestra anuncios, etiquetados, desde febrero de 2026, y OpenAI se compromete a que no influyen en las respuestas<sup class="fn"><a href="#n9" id="r9" aria-label="Nota 9">9</a></sup>. Perplexity probó la publicidad y la abandonó por miedo a perder la confianza de sus usuarios<sup class="fn"><a href="#n10" id="r10" aria-label="Nota 10">10</a></sup>.</li>
 </ul>
 
 <h2>Mi lectura</h2>
@@ -75,16 +81,19 @@ mark{background:linear-gradient(transparent 60%, #FFE36B 60%);color:inherit;padd
 <li>Cómo medirlo en serio y cómo evaluar a quien te lo vende.</li>
 </ol>
 
-<h2>Fuentes</h2>
-<ul class="src">
-<li>Google Search Central, <a href="https://developers.google.com/search/docs/appearance/ai-features">guía sobre funciones de IA generativa</a> (actualizada el 2 de diciembre de 2026) y <a href="https://developers.google.com/search/docs/essentials/spam-policies">políticas de spam</a>.</li>
-<li>Aggarwal y otros, <a href="https://arxiv.org/abs/2311.09735">GEO: Generative Engine Optimization</a>, KDD 2024.</li>
-<li>Puerto y otros, <a href="https://arxiv.org/abs/2506.11097">C-SEO Bench: Does Conversational SEO Work?</a>, NeurIPS 2025.</li>
-<li>Schulte, Bleeker y Kaufmann, <a href="https://arxiv.org/abs/2604.07585">Don't Measure Once: Measuring Visibility in AI Search</a>, Universidad de St. Gallen, 2026.</li>
-<li>Ahrefs, <a href="https://ahrefs.com/blog/llmstxt-study/">estudio sobre llms.txt</a> (137.000 dominios) y <a href="https://ahrefs.com/blog/schema-ai-citations/">estudio sobre schema y citas de IA</a>. Ahrefs vende herramientas de visibilidad en IA.</li>
-<li>Lily Ray, <a href="https://lilyraynyc.substack.com/p/why-calling-yourself-the-best-could">Why Calling Yourself the Best Could Be Helping Your Competitors Win in AI Search</a>, 17 de junio de 2026.</li>
-<li>OpenAI, <a href="https://openai.com/index/testing-ads-in-chatgpt/">Testing ads in ChatGPT</a>. Sobre Perplexity: <a href="https://searchengineland.com/perplexity-stops-testing-advertising-469452">Search Engine Land</a>, a partir de la información del Financial Times.</li>
-</ul>
+<h2>Notas</h2>
+<ol class="src">
+<li id="n1"><a href="https://developers.google.com/search/docs/appearance/ai-features">Google Search Central, «Optimizing your website for generative AI features on Google Search». Actualizada el 2 de diciembre de 2026.</a> <a class="back" href="#r1" aria-label="Volver al texto">↩</a></li>
+<li id="n2"><a href="https://arxiv.org/abs/2311.09735">Aggarwal y otros, «GEO: Generative Engine Optimization», KDD 2024.</a> <a class="back" href="#r2" aria-label="Volver al texto">↩</a></li>
+<li id="n3"><a href="https://arxiv.org/abs/2506.11097">Puerto y otros, «C-SEO Bench: Does Conversational SEO Work?», NeurIPS 2025.</a> <a class="back" href="#r3" aria-label="Volver al texto">↩</a></li>
+<li id="n4"><a href="https://ahrefs.com/blog/llmstxt-study/">Ahrefs, «We Analyzed 137K Sites: 97% of llms.txt Files Never Get Read», 15 de junio de 2026. Ahrefs vende herramientas de visibilidad en IA.</a> <a class="back" href="#r4" aria-label="Volver al texto">↩</a></li>
+<li id="n5"><a href="https://ahrefs.com/blog/schema-ai-citations/">Ahrefs, «We Tracked 1,885 Pages Adding Schema. AI Citations Barely Moved», 11 de mayo de 2026.</a> <a class="back" href="#r5" aria-label="Volver al texto">↩</a></li>
+<li id="n6"><a href="https://lilyraynyc.substack.com/p/why-calling-yourself-the-best-could">Lily Ray, «Why Calling Yourself the Best Could Be Helping Your Competitors Win in AI Search», 17 de junio de 2026.</a> <a class="back" href="#r6" aria-label="Volver al texto">↩</a></li>
+<li id="n7"><a href="https://developers.google.com/search/docs/essentials/spam-policies">Google Search Central, políticas de spam. La mención a las respuestas de IA generativa se añadió el 15 de mayo de 2026.</a> <a class="back" href="#r7" aria-label="Volver al texto">↩</a></li>
+<li id="n8"><a href="https://arxiv.org/abs/2604.07585">Schulte, Bleeker y Kaufmann, «Don't Measure Once: Measuring Visibility in AI Search», Universidad de St. Gallen, abril de 2026.</a> <a class="back" href="#r8" aria-label="Volver al texto">↩</a></li>
+<li id="n9"><a href="https://openai.com/index/testing-ads-in-chatgpt/">OpenAI, «Testing ads in ChatGPT», 9 de febrero de 2026, actualizado el 11 de agosto de 2026.</a> <a class="back" href="#r9" aria-label="Volver al texto">↩</a></li>
+<li id="n10"><a href="https://searchengineland.com/perplexity-stops-testing-advertising-469452">Search Engine Land, «Perplexity stops testing advertising», a partir de la información del Financial Times, febrero de 2026.</a> <a class="back" href="#r10" aria-label="Volver al texto">↩</a></li>
+</ol>
 </div>
 <p style="margin: 40px 0 0; text-align: right"><a class="more" href="../pienso.html" aria-label="Volver a Algo de lo que pienso"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 14h11M15 10l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></p>
 </div>
