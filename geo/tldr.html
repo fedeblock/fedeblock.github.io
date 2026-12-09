@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEO: lo que funciona, lo que es mito y lo que es trampa · Federico Block</title>
+<meta name="description" content="Resumen de lo que dicen la investigación y las plataformas sobre cómo aparecer en las respuestas de ChatGPT, Gemini, Claude o Perplexity. Primera nota de una serie.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#000000}a:hover{color:#e2231a}.ico:hover{color:#000000 !important}
+a:focus-visible{outline:2px solid #e2231a;outline-offset:3px}
+.wrap{max-width:920px;margin:0 auto}
+.rule{height:3px;background:#000000;margin-bottom:28px;transform-origin:left center}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline: view()){.rule{animation:draw linear both;animation-timeline:view();animation-range:entry 0% cover 15%}}}
+.more{display:inline-flex;align-items:center;gap:12px;font-weight:700;text-decoration:none;color:#000000}.more svg{transition:transform .2s ease}.more:hover svg{transform:translateX(4px)}
+@media (prefers-reduced-motion:reduce){.more svg{transition:none}}
+mark{background:linear-gradient(transparent 60%, #FFE36B 60%);color:inherit;padding:0 1px}
+.body p{margin:0 0 18px}
+.body h2{margin:40px 0 16px;font-family:'Bodoni Moda','Bodoni 72',Didot,serif;font-weight:400;font-size:26px;line-height:1.2}
+.tldr{margin:0 0 18px;padding:0;list-style:none;border-top:1px solid #d9d9d9}
+.tldr li{padding:16px 0;border-bottom:1px solid #d9d9d9}
+.tldr b{display:block;margin-bottom:4px}
+.serie{margin:0 0 18px;padding-left:1.4em}
+.serie li{margin:0 0 6px}
+.src{margin:0;padding-left:1.2em;font-size:14px;color:#3d3d3d}
+.src li{margin:0 0 6px}
+</style>
+</head>
+<body>
+<div style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #000000; background: #ffffff; font-size: 17px; line-height: 1.55">
+<header style="padding: clamp(32px, 4vw, 56px) max(10vw, 20px) 0">
+<div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px 40px">
+<div>
+<a href="../index.html" style="display: block; font-size: clamp(28px, 3vw, 40px); line-height: 1.1; font-weight: 300; color: #6b6b6b; text-decoration: none">Federico Block</a>
+<p style="margin: 8px 0 0; color: #6b6b6b">Innovación e IA. Medios, marketing y tecnología.</p>
+</div>
+<p style="margin: 0; display: flex; gap: 20px; padding-top: 12px">
+<a class="ico" href="https://www.linkedin.com/in/federicoblock/" aria-label="LinkedIn" style="display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; color: #6b6b6b"><svg width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="LinkedIn"><rect x="0.75" y="0.75" width="22.5" height="22.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"></rect><text x="12" y="17" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="currentColor">in</text></svg></a>
+<a class="ico" href="https://github.com/fedeblock" aria-label="GitHub" style="display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; color: #6b6b6b"><svg width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="GitHub"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a>
+</p>
+</div>
+</header>
+<article style="padding: clamp(64px, 7vw, 104px) max(10vw, 20px) clamp(80px, 9vw, 136px)">
+<div class="wrap"><div class="rule"></div>
+<p style="margin: 0 0 12px; color: #6b6b6b">Algo de lo que pienso. Serie GEO, 1.</p>
+<h1 style="margin: 0 0 24px; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-weight: 400; font-size: clamp(28px, 3vw, 40px); line-height: 1.15">GEO: lo que funciona, lo que es mito y lo que es trampa</h1>
+<p style="margin: 0 0 40px; color: #6b6b6b; max-width: 36em">9 de diciembre de 2026. Primera nota de una serie sobre cómo aparecer en las respuestas de ChatGPT, Gemini, Claude o Perplexity. Empiezo por el resumen; en las próximas, el detalle.</p>
+<div class="body" style="max-width: 36em">
+<p>Cada semana alguien me pregunta cómo hacer que su marca aparezca cuando se le pregunta a una IA. Hay toda una industria nueva para eso, el <i>Generative Engine Optimization</i> o GEO, con sus herramientas, sus consultores y sus promesas. Así que leí lo que hay: papers, estudios de la industria y, sobre todo, lo que dicen las propias plataformas. Este es el resumen.</p>
+
+<h2>TL;DR</h2>
+<ul class="tldr">
+<li><b>Lo que funciona es lo de siempre.</b> Que los buscadores puedan rastrear e indexar tu sitio, contenido propio que aporte algo que no está en todas partes, y que otros hablen de ti con motivo. Google lo dice sin rodeos en su guía oficial: optimizar para su búsqueda con IA <mark>sigue siendo SEO</mark>.</li>
+<li><b>La evidencia de los trucos es débil.</b> El paper que bautizó el GEO (KDD 2024) habló de mejoras de hasta un 40% en un entorno de laboratorio. Cuando otro equipo repitió esos métodos con varios competidores a la vez (C-SEO Bench, NeurIPS 2025), concluyó que la mayoría son, en sus palabras, en gran medida ineficaces, y que las ganancias tienden a cero cuando todos los usan. Lo que sí movía la aguja era que el documento se recuperase primero: el ranking de siempre.</li>
+<li><b>Tres mitos.</b> El llms.txt: Google no lo usa y, según Ahrefs, el 97% de esos archivos no recibió ni una petición en un mes. El schema como palanca para que te citen: Ahrefs siguió 1.885 páginas que lo añadieron, con grupo de control, y no encontró aumento. Y trocear el contenido «para la IA»: Google dice que no hace falta.</li>
+<li><b>La trampa.</b> Las listas de «los mejores X» en las que tu marca sale primera. Funcionaron durante un tiempo. Lily Ray analizó 100 búsquedas B2B: cuando AI Overviews citaba la lista de una marca, <mark>dejaba a esa marca fuera de la recomendación el 69% de las veces</mark>. Y desde el 15 de mayo de 2026 Google considera spam intentar manipular las respuestas de su IA.</li>
+<li><b>Lo que nadie puede prometer es una posición.</b> Un estudio de la Universidad de St. Gallen mide que cerca del 65% de las fuentes citadas cambia de un día para otro. La visibilidad en una IA es una probabilidad, y se mide con muchas repeticiones, no con una captura.</li>
+<li><b>La única visibilidad garantizada se paga.</b> ChatGPT muestra anuncios, etiquetados, desde febrero de 2026, y OpenAI se compromete a que no influyen en las respuestas. Perplexity probó la publicidad y la abandonó por miedo a perder la confianza de sus usuarios.</li>
+</ul>
+
+<h2>Mi lectura</h2>
+<p>El GEO no es una disciplina nueva. Es el SEO y las relaciones públicas de siempre, medidos con un instrumento mucho más ruidoso. Lo que cambia es que <mark>el atajo dura menos y sale más caro</mark>: las plataformas ya lo tratan como spam y la IA aprende a distinguir quién habla bien de sí mismo.</p>
+<p>Un consejo práctico: si alguien te vende GEO, pregúntale por su grupo de control. Si no lo tiene, no sabe si lo que hizo funcionó.</p>
+
+<h2>Lo que viene en la serie</h2>
+<ol class="serie">
+<li>Este resumen.</li>
+<li>Cómo decide una IA a quién cita, y por qué medir una vez no sirve.</li>
+<li>Los mitos con datos: llms.txt, schema y contenido troceado.</li>
+<li>Qué dicen Google, OpenAI, Anthropic, Microsoft y Perplexity.</li>
+<li>Las trampas: listas autopromocionales, menciones fabricadas e instrucciones ocultas.</li>
+<li>Cómo medirlo en serio y cómo evaluar a quien te lo vende.</li>
+</ol>
+
+<h2>Fuentes</h2>
+<ul class="src">
+<li>Google Search Central, <a href="https://developers.google.com/search/docs/appearance/ai-features">guía sobre funciones de IA generativa</a> (actualizada el 2 de diciembre de 2026) y <a href="https://developers.google.com/search/docs/essentials/spam-policies">políticas de spam</a>.</li>
+<li>Aggarwal y otros, <a href="https://arxiv.org/abs/2311.09735">GEO: Generative Engine Optimization</a>, KDD 2024.</li>
+<li>Puerto y otros, <a href="https://arxiv.org/abs/2506.11097">C-SEO Bench: Does Conversational SEO Work?</a>, NeurIPS 2025.</li>
+<li>Schulte, Bleeker y Kaufmann, <a href="https://arxiv.org/abs/2604.07585">Don't Measure Once: Measuring Visibility in AI Search</a>, Universidad de St. Gallen, 2026.</li>
+<li>Ahrefs, <a href="https://ahrefs.com/blog/llmstxt-study/">estudio sobre llms.txt</a> (137.000 dominios) y <a href="https://ahrefs.com/blog/schema-ai-citations/">estudio sobre schema y citas de IA</a>. Ahrefs vende herramientas de visibilidad en IA.</li>
+<li>Lily Ray, <a href="https://lilyraynyc.substack.com/p/why-calling-yourself-the-best-could">Why Calling Yourself the Best Could Be Helping Your Competitors Win in AI Search</a>, 17 de junio de 2026.</li>
+<li>OpenAI, <a href="https://openai.com/index/testing-ads-in-chatgpt/">Testing ads in ChatGPT</a>. Sobre Perplexity: <a href="https://searchengineland.com/perplexity-stops-testing-advertising-469452">Search Engine Land</a>, a partir de la información del Financial Times.</li>
+</ul>
+</div>
+<p style="margin: 40px 0 0; text-align: right"><a class="more" href="../pienso.html" aria-label="Volver a Algo de lo que pienso"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 14h11M15 10l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></p>
+</div>
+</article>
+<footer style="padding: 0 max(10vw, 20px) 40px"><div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: #6b6b6b"><span>Federico Block, Madrid.</span><a href="../agents.md" style="color: #6b6b6b">agents.md</a></div></footer>
+</div>
+</body>
+</html>
