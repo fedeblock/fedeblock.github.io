@@ -55,31 +55,32 @@ html{scroll-behavior:smooth}
 <h1 style="margin: 0 0 24px; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-weight: 400; font-size: clamp(28px, 3vw, 40px); line-height: 1.15">GEO: lo que funciona, lo que es mito y lo que es trampa</h1>
 <p style="margin: 0 0 40px; color: #6b6b6b; max-width: 36em">9 de diciembre de 2026. Primera nota de una serie sobre cómo aparecer en las respuestas de ChatGPT, Gemini, Claude o Perplexity. Empiezo por el resumen; en las próximas, el detalle.</p>
 <div class="body" style="max-width: 36em">
-<p>Cada semana alguien me pregunta cómo hacer que su marca aparezca cuando se le pregunta a una IA. Hay toda una industria nueva para eso, el <i>Generative Engine Optimization</i> o GEO, con sus herramientas, sus consultores y sus promesas. Así que leí lo que hay: papers, estudios de la industria y, sobre todo, lo que dicen las propias plataformas. Este es el resumen.</p>
+<p>Mucha gente se pregunta cómo hacer que su marca aparezca cuando se le pregunta a una IA. Hay toda una industria nueva para eso, el <i>Generative Engine Optimization</i> o GEO, con sus herramientas, sus consultores y sus promesas. Me leí lo que hay: papers, estudios de la industria y, sobre todo, lo que dicen las propias plataformas. Este es el resumen.</p>
 
 <h2>TL;DR</h2>
 <ul class="tldr">
 <li><b>Lo que funciona es lo de siempre.</b> Que los buscadores puedan rastrear e indexar tu sitio, contenido propio que aporte algo que no está en todas partes, y que otros hablen de ti con motivo. Google lo dice sin rodeos en su guía oficial: optimizar para su búsqueda con IA <mark>sigue siendo SEO</mark><sup class="fn"><a href="#n1" id="r1" aria-label="Nota 1">1</a></sup>.</li>
-<li><b>La evidencia de los trucos es débil.</b> El paper que bautizó el GEO (KDD 2024) habló de mejoras de hasta un 40% en un entorno de laboratorio<sup class="fn"><a href="#n2" id="r2" aria-label="Nota 2">2</a></sup>. Cuando otro equipo repitió esos métodos con varios competidores a la vez (C-SEO Bench, NeurIPS 2025), concluyó que la mayoría son, en sus palabras, en gran medida ineficaces, y que las ganancias tienden a cero cuando todos los usan<sup class="fn"><a href="#n3" id="r3" aria-label="Nota 3">3</a></sup>. Lo que sí movía la aguja era que el documento se recuperase primero: el ranking de siempre.</li>
-<li><b>Tres mitos.</b> El llms.txt: Google no lo usa y, según Ahrefs, el 97% de esos archivos no recibió ni una petición en un mes<sup class="fn"><a href="#n4" id="r4" aria-label="Nota 4">4</a></sup>. El schema como palanca para que te citen: Ahrefs siguió 1.885 páginas que lo añadieron, con grupo de control, y no encontró aumento<sup class="fn"><a href="#n5" id="r5" aria-label="Nota 5">5</a></sup>. Y trocear el contenido «para la IA»: Google dice que no hace falta<sup class="fn"><a href="#n1" aria-label="Nota 1">1</a></sup>.</li>
+<li><b>La evidencia de los trucos no se sostiene.</b> El paper que bautizó el GEO (KDD 2024) habló de mejoras de hasta un 40% en un entorno de pruebas<sup class="fn"><a href="#n2" id="r2" aria-label="Nota 2">2</a></sup>. Cuando otro equipo repitió esos métodos con varios competidores a la vez (C-SEO Bench, NeurIPS 2025), concluyó que la mayoría son, en sus propias palabras, en gran medida ineficaces, y que las ganancias tienden a cero cuando todos los usan<sup class="fn"><a href="#n3" id="r3" aria-label="Nota 3">3</a></sup>. Lo que sí movía la aguja era que el documento se recuperase primero: el ranking de toda la vida.</li>
+<li><b>Tres mitos.</b> El llms.txt: Google no lo usa y, según Ahrefs, el 97% de esos archivos no recibió ni una petición en el transcurso de un mes<sup class="fn"><a href="#n4" id="r4" aria-label="Nota 4">4</a></sup>. El schema como palanca para que te citen: Ahrefs siguió 1.885 páginas que lo añadieron, con grupo de control, y, sorpresa, no encontró aumento<sup class="fn"><a href="#n5" id="r5" aria-label="Nota 5">5</a></sup>. Trocear el contenido «para la IA»: Google dice que no hace falta<sup class="fn"><a href="#n1" aria-label="Nota 1">1</a></sup>.</li>
 <li><b>La trampa.</b> Las listas de «los mejores X» en las que tu marca sale primera. Funcionaron durante un tiempo. Lily Ray analizó 100 búsquedas B2B: cuando AI Overviews citaba la lista de una marca, <mark>dejaba a esa marca fuera de la recomendación el 69% de las veces</mark><sup class="fn"><a href="#n6" id="r6" aria-label="Nota 6">6</a></sup>. Y desde el 15 de mayo de 2026 Google considera spam intentar manipular las respuestas de su IA<sup class="fn"><a href="#n7" id="r7" aria-label="Nota 7">7</a></sup>.</li>
-<li><b>Lo que nadie puede prometer es una posición.</b> Un estudio de la Universidad de St. Gallen mide que cerca del 65% de las fuentes citadas cambia de un día para otro<sup class="fn"><a href="#n8" id="r8" aria-label="Nota 8">8</a></sup>. La visibilidad en una IA es una probabilidad, y se mide con muchas repeticiones, no con una captura.</li>
-<li><b>La única visibilidad garantizada se paga.</b> ChatGPT muestra anuncios, etiquetados, desde febrero de 2026, y OpenAI se compromete a que no influyen en las respuestas<sup class="fn"><a href="#n9" id="r9" aria-label="Nota 9">9</a></sup>. Perplexity probó la publicidad y la abandonó por miedo a perder la confianza de sus usuarios<sup class="fn"><a href="#n10" id="r10" aria-label="Nota 10">10</a></sup>.</li>
+<li><b>Lo que nadie puede prometer es una posición.</b> Un estudio de la Universidad de St. Gallen mide que cerca del 65% de las fuentes citadas cambia diariamente<sup class="fn"><a href="#n8" id="r8" aria-label="Nota 8">8</a></sup>. La visibilidad en una IA es una probabilidad, y se mide con muchas repeticiones, no con una captura.</li>
+<li><b>La única visibilidad garantizada se paga.</b> ChatGPT muestra anuncios, etiquetados, desde febrero del 2026, y OpenAI asegura que no influyen en las respuestas<sup class="fn"><a href="#n9" id="r9" aria-label="Nota 9">9</a></sup>. Perplexity probó la publicidad y la abandonó por miedo a perder la confianza de sus usuarios<sup class="fn"><a href="#n10" id="r10" aria-label="Nota 10">10</a></sup>.</li>
 </ul>
 
 <h2>Mi lectura</h2>
 <p>El GEO no es una disciplina nueva. Es el SEO y las relaciones públicas de siempre, medidos con un instrumento mucho más ruidoso. Lo que cambia es que <mark>el atajo dura menos y sale más caro</mark>: las plataformas ya lo tratan como spam y la IA aprende a distinguir quién habla bien de sí mismo.</p>
-<p>Un consejo práctico: si alguien te vende GEO, pregúntale por su grupo de control. Si no lo tiene, no sabe si lo que hizo funcionó.</p>
+<p>Un consejo práctico: si alguien te vende GEO, primero, pregúntale por su grupo de control. Si no lo tiene, no sabe si lo que hizo funcionó.</p>
 
 <h2>Lo que viene en la serie</h2>
-<ol class="serie">
-<li>Este resumen.</li>
-<li>Cómo decide una IA a quién cita, y por qué medir una vez no sirve.</li>
+  
+<ul class="serie">
+<li>Cómo decide una plataforma de IA a quién cita, y por qué medir una vez no sirve.</li>
 <li>Los mitos con datos: llms.txt, schema y contenido troceado.</li>
 <li>Qué dicen Google, OpenAI, Anthropic, Microsoft y Perplexity.</li>
 <li>Las trampas: listas autopromocionales, menciones fabricadas e instrucciones ocultas.</li>
 <li>Cómo medirlo en serio y cómo evaluar a quien te lo vende.</li>
-</ol>
+</ul>
+<p>Siempre con datos y fuentes.</p>
 
 <h2>Notas</h2>
 <ol class="src">
