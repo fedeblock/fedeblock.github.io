@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lo que dicen Google, OpenAI, Anthropic, Microsoft y Perplexity · Federico Block</title>
+<meta name="description" content="Qué dicen en su documentación oficial Google, OpenAI, Anthropic, Microsoft y Perplexity sobre aparecer en sus respuestas de IA. Cuarta nota de la Serie GEO.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#000000}a:hover{color:#e2231a}.ico:hover{color:#000000 !important}
+a:focus-visible{outline:2px solid #e2231a;outline-offset:3px}
+.wrap{max-width:920px;margin:0 auto}
+.rule{height:3px;background:#000000;margin-bottom:28px;transform-origin:left center}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline: view()){.rule{animation:draw linear both;animation-timeline:view();animation-range:entry 0% cover 15%}}}
+.more{display:inline-flex;align-items:center;gap:12px;font-weight:700;text-decoration:none;color:#000000}.more svg{transition:transform .2s ease}.more:hover svg{transform:translateX(4px)}
+@media (prefers-reduced-motion:reduce){.more svg{transition:none}}
+mark{background:linear-gradient(transparent 60%, #FFE36B 60%);color:inherit;padding:0 1px}
+.body p{margin:0 0 18px}
+.body h2{margin:40px 0 16px;font-family:'Bodoni Moda','Bodoni 72',Didot,serif;font-weight:400;font-size:26px;line-height:1.2}
+.tldr{margin:0 0 18px;padding:0;list-style:none;border-top:1px solid #d9d9d9}
+.tldr li{padding:16px 0;border-bottom:1px solid #d9d9d9}
+.tldr b{display:block;margin-bottom:4px}
+.serie{margin:0 0 18px;padding-left:1.4em}
+.serie li{margin:0 0 6px}
+.src{margin:0;padding-left:1.6em;font-size:14px;color:#3d3d3d}
+.src li:target{background:#fff6c7}
+.src .back{text-decoration:none;color:#6b6b6b}
+.fn{font-size:.7em;line-height:0;margin-left:1px}
+.fn a{text-decoration:none;color:#e2231a;font-weight:700;padding:0 1px}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.src li{margin:0 0 6px}
+</style>
+</head>
+<body>
+<div style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #000000; background: #ffffff; font-size: 17px; line-height: 1.55">
+<header style="padding: clamp(32px, 4vw, 56px) max(10vw, 20px) 0">
+<div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px 40px">
+<div>
+<a href="../index.html" style="display: block; font-size: clamp(28px, 3vw, 40px); line-height: 1.1; font-weight: 300; color: #6b6b6b; text-decoration: none">Federico Block</a>
+<p style="margin: 8px 0 0; color: #6b6b6b">Innovación e IA. Medios, marketing y tecnología.</p>
+</div>
+<p style="margin: 0; display: flex; gap: 20px; padding-top: 12px">
+<a class="ico" href="https://www.linkedin.com/in/federicoblock/" aria-label="LinkedIn" style="display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; color: #6b6b6b"><svg width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="LinkedIn"><rect x="0.75" y="0.75" width="22.5" height="22.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"></rect><text x="12" y="17" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="currentColor">in</text></svg></a>
+<a class="ico" href="https://github.com/fedeblock" aria-label="GitHub" style="display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; color: #6b6b6b"><svg width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="GitHub"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a>
+</p>
+</div>
+</header>
+<article style="padding: clamp(64px, 7vw, 104px) max(10vw, 20px) clamp(80px, 9vw, 136px)">
+<div class="wrap"><div class="rule"></div>
+<p style="margin: 0 0 12px; color: #6b6b6b">Algo de lo que pienso. Serie GEO, 4.</p>
+<h1 style="margin: 0 0 24px; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-weight: 400; font-size: clamp(28px, 3vw, 40px); line-height: 1.15">Lo que dicen Google, OpenAI, Anthropic, Microsoft y Perplexity</h1>
+<p style="margin: 0 0 40px; color: #6b6b6b; max-width: 36em"><!--FECHA-->Antes de escuchar a quien vende GEO conviene leer a quien decide qué se cita. Las cinco grandes plataformas han publicado sus reglas. Coinciden casi en todo.</p>
+<div class="body" style="max-width: 36em">
+<p>Hay una fuente que nadie cita en las presentaciones de la nueva industria del GEO: la documentación de las propias plataformas. Es pública, está fechada y es la única que no adivina. Me la leí entera.</p>
+
+<h2>Google: «sigue siendo SEO»</h2>
+<p>Google es la que más ha escrito. Su guía para webmasters sobre funciones de IA generativa<sup class="fn"><a href="#n1" id="r1" aria-label="Nota 1">1</a></sup> dice que optimizar para su búsqueda con IA es optimizar para la experiencia de búsqueda y, por tanto, <mark>sigue siendo SEO</mark>. Para aparecer en AI Overviews o AI Mode, una página tiene que estar indexada y poder mostrarse con fragmento. Nada más.</p>
+<p>La guía tiene incluso una sección de mitos: no hacen falta archivos especiales, ni marcado específico, ni trocear el contenido, ni escribir distinto para la IA. Y avisa que buscar menciones, o crear falsas, en la web no ayuda tanto como parece.</p>
+<p>Desde el 15 de mayo de 2026, su política de spam<sup class="fn"><a href="#n2" id="r2" aria-label="Nota 2">2</a></sup> incluye además el intento de manipular las respuestas de IA generativa. En junio estrenó en Search Console un informe de visibilidad en sus funciones de IA<sup class="fn"><a href="#n3" id="r3" aria-label="Nota 3">3</a></sup>. Pero muestra impresiones, no clics. Y añadió una opción para salir de esas funciones sin salir del buscador. El Google-Extended<sup class="fn"><a href="#n4" id="r4" aria-label="Nota 4">4</a></sup> controla el entrenamiento de Gemini, no la presencia en el buscador.</p>
+
+<h2>OpenAI: cualquier web puede aparecer</h2>
+<p>La página de OpenAI para editores<sup class="fn"><a href="#n5" id="r5" aria-label="Nota 5">5</a></sup> es breve. Cualquier web pública puede aparecer en la búsqueda de ChatGPT; para que tu contenido se resuma y se cite, no bloquees a su robot de búsqueda, OAI-SearchBot, y listo. El de entrenamiento, GPTBot, se controla por separado y tal vez allí, si quieres poner límites. ChatGPT añade <code>utm_source=chatgpt.com</code> a los enlaces: si quieres, puedes medir el tráfico.</p>
+<p>No dice nada sobre criterios de ranking. Lo que sí publicó es publicidad: desde el 9 de febrero de 2026 hay anuncios<sup class="fn"><a href="#n6" id="r6" aria-label="Nota 6">6</a></sup> en los planes gratuitos, extendidos en agosto a Reino Unido, México, Brasil, Japón y Corea del Sur. Se comprometen por escrito: <mark>los anuncios no influyen en las respuestas de ChatGPT</mark>. No sé si eso deja tranquilo a alguien.</p>
+
+<h2>Anthropic: tres robots y ninguna receta</h2>
+<p>Anthropic documenta<sup class="fn"><a href="#n7" id="r7" aria-label="Nota 7">7</a></sup> tres robots que respetan robots.txt. ClaudeBot recoge contenido para entrenamiento. Claude-User visita páginas cuando un usuario pregunta. Claude-SearchBot indexa para la búsqueda; bloquearlo puede reducir la visibilidad y precisión del sitio en los resultados. Desde el 30 de octubre de 2026 reconoce además una señal estándar de «no entrenar con IA». Sobre contenido o ranking, nada.</p>
+
+<h2>Microsoft: la única que dice GEO</h2>
+<p>Microsoft reescribió en febrero de 2026 sus directrices de Bing<sup class="fn"><a href="#n8" id="r8" aria-label="Nota 8">8</a></sup> para cubrir también Copilot, y es la única gran plataforma que nombra el GEO como tal: la elegibilidad para servir de fuente a una respuesta de IA. El mismo mes lanzó en Bing Webmaster Tools un informe de citas en Copilot<sup class="fn"><a href="#n9" id="r9" aria-label="Nota 9">9</a></sup>, el más completo que ofrece hoy una plataforma.</p>
+
+<h2>Perplexity: robots y polémica</h2>
+<p>Perplexity explica<sup class="fn"><a href="#n10" id="r10" aria-label="Nota 10">10</a></sup> que PerplexityBot sirve para enlazar webs en sus resultados y no para entrenar modelos. Pero su otro agente, el que visita páginas a petición del usuario, por lo general ignora robots.txt. En agosto de 2025 Cloudflare<sup class="fn"><a href="#n11" id="r11" aria-label="Nota 11">11</a></sup> los acusó de usar rastreadores no declarados para saltarse bloqueos; Perplexity lo negó. Además, abandonó la publicidad: dijo en febrero de 2026 al Financial Times<sup class="fn"><a href="#n12" id="r12" aria-label="Nota 12">12</a></sup> que los anuncios hacen que el usuario empiece a dudar de todo. Y, objetivamente, hay motivos para hacerlo.</p>
+
+<h2>Mi lectura</h2>
+<p>Ninguna plataforma promete nada a cambio de optimizar. <mark>Todas piden lo mismo: déjame entrar y no me engañes.</mark> Las diferencias están en las herramientas: Google y Bing ya ofrecen datos propios para medir, y eso cambia la conversación con cualquier proveedor. Antes de pagar un panel, abre Search Console y Bing Webmaster Tools.</p>
+<p>Las plataformas también tienen intereses. «Es solo SEO» le conviene a Google; «los anuncios no influyen» es un compromiso que no se puede auditar desde fuera. Son reglas, no verdades.</p>
+
+<h2>La serie</h2>
+<!--SERIE--><!--/SERIE-->
+
+<h2>Notas</h2>
+<ol class="src">
+<li id="n1">Google Search Central, <a href="https://developers.google.com/search/docs/appearance/ai-features">funciones de IA generativa</a>, actualizada el 2 de diciembre de 2026. <a class="back" href="#r1" aria-label="Volver al texto">↩</a></li>
+<li id="n2">Google Search Central, <a href="https://developers.google.com/search/docs/essentials/spam-policies">políticas de spam</a>. <a class="back" href="#r2" aria-label="Volver al texto">↩</a></li>
+<li id="n3">Google Search Central, <a href="https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports">informes de IA generativa en Search Console</a>, 3 de junio de 2026. <a class="back" href="#r3" aria-label="Volver al texto">↩</a></li>
+<li id="n4">Google, <a href="https://developers.google.com/crawling/docs/google-extended">Google-Extended</a>. <a class="back" href="#r4" aria-label="Volver al texto">↩</a></li>
+<li id="n5">OpenAI, <a href="https://help.openai.com/en/articles/12627856-publishers-and-developers-faq">Publishers and Developers FAQ</a>. <a class="back" href="#r5" aria-label="Volver al texto">↩</a></li>
+<li id="n6">OpenAI, <a href="https://openai.com/index/testing-ads-in-chatgpt/">Testing ads in ChatGPT</a>, 9 de febrero de 2026, actualizado el 11 de agosto de 2026. <a class="back" href="#r6" aria-label="Volver al texto">↩</a></li>
+<li id="n7">Anthropic, <a href="https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler">rastreo web y cómo bloquearlo</a>, actualizado el 4 de noviembre de 2026. <a class="back" href="#r7" aria-label="Volver al texto">↩</a></li>
+<li id="n8">Search Engine Journal, <a href="https://www.searchenginejournal.com/bing-adds-geo-to-official-guidelines-expands-ai-abuse-definitions/568442/">Bing Adds GEO To Official Guidelines</a>, 27 de febrero de 2026. <a class="back" href="#r8" aria-label="Volver al texto">↩</a></li>
+<li id="n9">Bing, <a href="https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview">Introducing AI Performance in Bing Webmaster Tools</a>, febrero de 2026. <a class="back" href="#r9" aria-label="Volver al texto">↩</a></li>
+<li id="n10">Perplexity, <a href="https://docs.perplexity.ai/docs/resources/perplexity-crawlers">documentación de sus rastreadores</a>. <a class="back" href="#r10" aria-label="Volver al texto">↩</a></li>
+<li id="n11">Cloudflare, <a href="https://blog.cloudflare.com/perplexity-is-using-stealth-undeclared-crawlers-to-evade-website-no-crawl-directives/">Perplexity is using stealth, undeclared crawlers</a>, 4 de agosto de 2025. <a class="back" href="#r11" aria-label="Volver al texto">↩</a></li>
+<li id="n12">Search Engine Land, <a href="https://searchengineland.com/perplexity-stops-testing-advertising-469452">Perplexity stops testing advertising</a>, a partir de la información del Financial Times, febrero de 2026. <a class="back" href="#r12" aria-label="Volver al texto">↩</a></li>
+</ol>
+</div>
+<p style="margin: 40px 0 0; text-align: right"><a class="more" href="../pienso.html" aria-label="Volver a Algo de lo que pienso"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 14h11M15 10l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></p>
+</div>
+</article>
+<footer style="padding: 0 max(10vw, 20px) 40px"><div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: #6b6b6b"><span>Federico Block, Madrid.</span><a href="../agents.md" style="color: #6b6b6b">agents.md</a></div></footer>
+</div>
+</body>
+</html>
