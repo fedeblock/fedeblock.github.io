@@ -1,0 +1,39 @@
+name: Publicar Serie GEO
+
+on:
+  schedule:
+    - cron: '0 6 * * *'   # 7:00 en Madrid en invierno (8:00 en verano)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: publicar-geo
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Traer los borradores
+        run: git fetch origin borradores-geo:refs/remotes/origin/borradores-geo
+      - name: Publicar lo que toca hoy
+        run: python3 .github/scripts/publicar_geo.py
+      - name: Commit y push
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Serie GEO: publicación programada $(TZ=Europe/Madrid date +%F)"
+            git push origin main
+            curl -fsS -X POST -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+              -H "Accept: application/vnd.github+json" \
+              https://api.github.com/repos/${{ github.repository }}/pages/builds || true
+          else
+            echo "Nada que publicar hoy"
+          fi
