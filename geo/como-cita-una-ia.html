@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Una IA no tiene ranking: tiene probabilidades · Federico Block</title>
+<meta name="description" content="De dónde saca una IA las marcas y las fuentes que cita, y por qué una sola medición no dice nada. Segunda nota de la Serie GEO.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#000000}a:hover{color:#e2231a}.ico:hover{color:#000000 !important}
+a:focus-visible{outline:2px solid #e2231a;outline-offset:3px}
+.wrap{max-width:920px;margin:0 auto}
+.rule{height:3px;background:#000000;margin-bottom:28px;transform-origin:left center}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline: view()){.rule{animation:draw linear both;animation-timeline:view();animation-range:entry 0% cover 15%}}}
+.more{display:inline-flex;align-items:center;gap:12px;font-weight:700;text-decoration:none;color:#000000}.more svg{transition:transform .2s ease}.more:hover svg{transform:translateX(4px)}
+@media (prefers-reduced-motion:reduce){.more svg{transition:none}}
+mark{background:linear-gradient(transparent 60%, #FFE36B 60%);color:inherit;padding:0 1px}
+.body p{margin:0 0 18px}
+.body h2{margin:40px 0 16px;font-family:'Bodoni Moda','Bodoni 72',Didot,serif;font-weight:400;font-size:26px;line-height:1.2}
+.tldr{margin:0 0 18px;padding:0;list-style:none;border-top:1px solid #d9d9d9}
+.tldr li{padding:16px 0;border-bottom:1px solid #d9d9d9}
+.tldr b{display:block;margin-bottom:4px}
+.serie{margin:0 0 18px;padding-left:1.4em}
+.serie li{margin:0 0 6px}
+.src{margin:0;padding-left:1.6em;font-size:14px;color:#3d3d3d}
+.src li:target{background:#fff6c7}
+.src .back{text-decoration:none;color:#6b6b6b}
+.fn{font-size:.7em;line-height:0;margin-left:1px}
+.fn a{text-decoration:none;color:#e2231a;font-weight:700;padding:0 1px}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.src li{margin:0 0 6px}
+</style>
+</head>
+<body>
+<div style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #000000; background: #ffffff; font-size: 17px; line-height: 1.55">
+<header style="padding: clamp(32px, 4vw, 56px) max(10vw, 20px) 0">
+<div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px 40px">
+<div>
+<a href="../index.html" style="display: block; font-size: clamp(28px, 3vw, 40px); line-height: 1.1; font-weight: 300; color: #6b6b6b; text-decoration: none">Federico Block</a>
+<p style="margin: 8px 0 0; color: #6b6b6b">Innovación e IA. Medios, marketing y tecnología.</p>
+</div>
+<p style="margin: 0; display: flex; gap: 20px; padding-top: 12px">
+<a class="ico" href="https://www.linkedin.com/in/federicoblock/" aria-label="LinkedIn" style="display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; color: #6b6b6b"><svg width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="LinkedIn"><rect x="0.75" y="0.75" width="22.5" height="22.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"></rect><text x="12" y="17" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="currentColor">in</text></svg></a>
+<a class="ico" href="https://github.com/fedeblock" aria-label="GitHub" style="display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; color: #6b6b6b"><svg width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="GitHub"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a>
+</p>
+</div>
+</header>
+<article style="padding: clamp(64px, 7vw, 104px) max(10vw, 20px) clamp(80px, 9vw, 136px)">
+<div class="wrap"><div class="rule"></div>
+<p style="margin: 0 0 12px; color: #6b6b6b">Algo de lo que pienso. Serie GEO, 2.</p>
+<h1 style="margin: 0 0 24px; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-weight: 400; font-size: clamp(28px, 3vw, 40px); line-height: 1.15">Una IA no tiene ranking: tiene probabilidades</h1>
+<p style="margin: 0 0 40px; color: #6b6b6b; max-width: 36em"><!--FECHA-->Antes de optimizar nada conviene entender de dónde saca una IA las marcas y las fuentes que menciona. Hay dos caminos, y solo uno se puede influir a corto plazo.</p>
+<div class="body" style="max-width: 36em">
+<p>Cuando le preguntas algo a ChatGPT, Gemini o Perplexity, la respuesta puede salir de dos sitios. El primero es lo que el modelo aprendió durante su entrenamiento: su memoria. El segundo es una búsqueda que hace en ese momento, cuyos resultados lee y resume. A esto último los técnicos lo llaman RAG, generación aumentada por recuperación.</p>
+<p>La memoria del modelo se forma con lo que hay publicado en la web durante meses o años. No se puede dirigir y no se puede medir de forma causal. Si tu marca pesa en internet, pesa en el modelo. Si no, no hay atajo.</p>
+<p>La búsqueda sí se puede influir, porque depende de índices que ya conocemos: el de Google, el de Bing o los propios de cada empresa. Pero tiene una particularidad. La IA no hace una búsqueda sino varias. Google<sup class="fn"><a href="#n1" id="r1" aria-label="Nota 1">1</a></sup> lo llama <i>query fan-out</i>: el modelo genera consultas relacionadas para reunir más información.</p>
+
+<h2>Por qué el top 10 ya no basta</h2>
+<p>Eso explica un dato de Ahrefs<sup class="fn"><a href="#n2" id="r2" aria-label="Nota 2">2</a></sup>. En julio de 2025, el 76% de las páginas citadas por AI Overviews coincidían con los diez primeros resultados de Google para esa misma búsqueda. En marzo de 2026, sobre 863.000 búsquedas y 4 millones de URLs citadas, eran solo el 38%. En medio, Google pasó AI Overviews a Gemini 3. <mark>Hoy pesa tanto aparecer en las subconsultas como en la consulta principal.</mark></p>
+
+<h2>Por qué medir una vez no sirve</h2>
+<p>La segunda consecuencia es la inestabilidad. Un equipo de la Universidad de St. Gallen<sup class="fn"><a href="#n3" id="r3" aria-label="Nota 3">3</a></sup> preguntó lo mismo, cada día durante dos meses, a ChatGPT, Gemini, Google AI Mode y Perplexity. <mark>Cerca del 65% de las fuentes citadas cambiaba de un día para otro.</mark> Y no era solo el paso del tiempo: repitiendo la pregunta varias veces el mismo día, la variación era parecida. El azar es parte del sistema.</p>
+<p>Tampoco todos los motores se comportan igual. Entre dos respuestas del mismo día, ChatGPT era el que menos fuentes repetía y Gemini el que más. Y cada pregunta es un mundo: según la consulta, la coincidencia iba de menos del 20% a más del 80%.</p>
+<p>La conclusión de los autores es práctica. Para medir bien una marca hacen falta unas siete repeticiones de cada pregunta en el mismo día, o una ventana de entre diez y veinticuatro días. Una captura de pantalla es una anécdota.</p>
+
+<h2>¿Entonces, quién sale?</h2>
+<p>Dos estudios del 2026 apuntan en la misma dirección, a tener en cuenta que ambos vienen de empresas que venden herramientas de visibilidad. Rankfor.AI<sup class="fn"><a href="#n4" id="r4" aria-label="Nota 4">4</a></sup> analizó más de 160.000 citas sobre 128 marcas europeas: el 85,7% apuntaba a sitios de terceros, no al de la marca, y Wikipedia era el dominio más citado en 11 de 12 idiomas. Ranqo<sup class="fn"><a href="#n5" id="r5" aria-label="Nota 5">5</a></sup> midió 102 marcas en cinco motores: en preguntas que no nombraban la marca, las grandes aparecían en el 72,9% de las respuestas; las pequeñas, en el 11,4%.</p>
+<p>Tú decides si les crees: lee los estudios para tomar una decisión informada.</p>
+
+<h2>Mi lectura</h2>
+<p>La IA no inventa una nueva jerarquía: <mark>amplifica la que ya existe en la web</mark>, y lo hace con ruido. Para una marca pequeña eso significa dos cosas. Que lo que la hace visible está fuera de su web, en lo que otros publican sobre ella. Y que cualquier informe que le muestren sin repeticiones, sin márgenes y sin fechas no dice nada.</p>
+
+<h2>La serie</h2>
+<!--SERIE--><!--/SERIE-->
+
+<h2>Notas</h2>
+<ol class="src">
+<li id="n1">Google Search Central, <a href="https://developers.google.com/search/docs/appearance/ai-features">funciones de IA generativa</a> (definición de <i>query fan-out</i>). <a class="back" href="#r1" aria-label="Volver al texto">↩</a></li>
+<li id="n2">Ahrefs, <a href="https://ahrefs.com/blog/ai-overview-citations-top-10/">38% of AI Overview citations pull from the top 10</a>, marzo de 2026. <a class="back" href="#r2" aria-label="Volver al texto">↩</a></li>
+<li id="n3">Schulte, Bleeker y Kaufmann, <a href="https://arxiv.org/abs/2604.07585">Don't Measure Once</a>, Universidad de St. Gallen, abril de 2026. <a class="back" href="#r3" aria-label="Volver al texto">↩</a></li>
+<li id="n4">Żatuchin, <a href="https://arxiv.org/abs/2606.25787">How LLMs Source Brand Reputation Across Languages and Markets</a>, Rankfor.AI, junio de 2026. <a class="back" href="#r4" aria-label="Volver al texto">↩</a></li>
+<li id="n5">Kumar, <a href="https://arxiv.org/abs/2606.20065">GEO at Scale</a>, Ranqo, junio de 2026. <a class="back" href="#r5" aria-label="Volver al texto">↩</a></li>
+</ol>
+</div>
+<p style="margin: 40px 0 0; text-align: right"><a class="more" href="../pienso.html" aria-label="Volver a Algo de lo que pienso"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 14h11M15 10l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></p>
+</div>
+</article>
+<footer style="padding: 0 max(10vw, 20px) 40px"><div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: #6b6b6b"><span>Federico Block, Madrid.</span><a href="../agents.md" style="color: #6b6b6b">agents.md</a></div></footer>
+</div>
+</body>
+</html>

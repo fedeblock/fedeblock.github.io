@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El atajo funciona hasta que deja de funcionar · Federico Block</title>
+<meta name="description" content="Listas autopromocionales, páginas en masa, menciones fabricadas e instrucciones ocultas para la IA: por qué el atajo se paga. Quinta nota de la Serie GEO.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#000000}a:hover{color:#e2231a}.ico:hover{color:#000000 !important}
+a:focus-visible{outline:2px solid #e2231a;outline-offset:3px}
+.wrap{max-width:920px;margin:0 auto}
+.rule{height:3px;background:#000000;margin-bottom:28px;transform-origin:left center}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline: view()){.rule{animation:draw linear both;animation-timeline:view();animation-range:entry 0% cover 15%}}}
+.more{display:inline-flex;align-items:center;gap:12px;font-weight:700;text-decoration:none;color:#000000}.more svg{transition:transform .2s ease}.more:hover svg{transform:translateX(4px)}
+@media (prefers-reduced-motion:reduce){.more svg{transition:none}}
+mark{background:linear-gradient(transparent 60%, #FFE36B 60%);color:inherit;padding:0 1px}
+.body p{margin:0 0 18px}
+.body h2{margin:40px 0 16px;font-family:'Bodoni Moda','Bodoni 72',Didot,serif;font-weight:400;font-size:26px;line-height:1.2}
+.tldr{margin:0 0 18px;padding:0;list-style:none;border-top:1px solid #d9d9d9}
+.tldr li{padding:16px 0;border-bottom:1px solid #d9d9d9}
+.tldr b{display:block;margin-bottom:4px}
+.serie{margin:0 0 18px;padding-left:1.4em}
+.serie li{margin:0 0 6px}
+.src{margin:0;padding-left:1.6em;font-size:14px;color:#3d3d3d}
+.src li:target{background:#fff6c7}
+.src .back{text-decoration:none;color:#6b6b6b}
+.fn{font-size:.7em;line-height:0;margin-left:1px}
+.fn a{text-decoration:none;color:#e2231a;font-weight:700;padding:0 1px}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.src li{margin:0 0 6px}
+</style>
+</head>
+<body>
+<div style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #000000; background: #ffffff; font-size: 17px; line-height: 1.55">
+<header style="padding: clamp(32px, 4vw, 56px) max(10vw, 20px) 0">
+<div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px 40px">
+<div>
+<a href="../index.html" style="display: block; font-size: clamp(28px, 3vw, 40px); line-height: 1.1; font-weight: 300; color: #6b6b6b; text-decoration: none">Federico Block</a>
+<p style="margin: 8px 0 0; color: #6b6b6b">Innovación e IA. Medios, marketing y tecnología.</p>
+</div>
+<p style="margin: 0; display: flex; gap: 20px; padding-top: 12px">
+<a class="ico" href="https://www.linkedin.com/in/federicoblock/" aria-label="LinkedIn" style="display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; color: #6b6b6b"><svg width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="LinkedIn"><rect x="0.75" y="0.75" width="22.5" height="22.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"></rect><text x="12" y="17" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="currentColor">in</text></svg></a>
+<a class="ico" href="https://github.com/fedeblock" aria-label="GitHub" style="display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; color: #6b6b6b"><svg width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="GitHub"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a>
+</p>
+</div>
+</header>
+<article style="padding: clamp(64px, 7vw, 104px) max(10vw, 20px) clamp(80px, 9vw, 136px)">
+<div class="wrap"><div class="rule"></div>
+<p style="margin: 0 0 12px; color: #6b6b6b">Algo de lo que pienso. Serie GEO, 5.</p>
+<h1 style="margin: 0 0 24px; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-weight: 400; font-size: clamp(28px, 3vw, 40px); line-height: 1.15">El atajo funciona hasta que deja de funcionar</h1>
+<p style="margin: 0 0 40px; color: #6b6b6b; max-width: 36em"><!--FECHA-->Las tácticas de GEO que más resultados dieron son las que hoy más riesgo tienen: listas autopromocionales, páginas en masa, menciones fabricadas e instrucciones ocultas para la IA.</p>
+<div class="body" style="max-width: 36em">
+<p>En SEO hay una industria que conoce el ciclo. Alguien encuentra un atajo, funciona, se copia, el buscador lo detecta y quien lo usó a escala paga la factura. Con la IA el ciclo es el mismo, solo que más corto.</p>
+
+<h2>Las listas de «los mejores X»</h2>
+<p>La táctica estrella de 2025 fue publicar en tu propio blog comparativas de «los mejores programas de…» con tu marca en el primer puesto. Funcionó: las IA citan mucho ese formato. Tanto que las empresas saturaron las redes con cientos de ellas.</p>
+<p>Lily Ray, que dirige la estrategia SEO de la agencia Amsive, empezó a ver caídas desde el 20 de enero de 2026<sup class="fn"><a href="#n1" id="r1" aria-label="Nota 1">1</a></sup> en blogs llenos de estas listas. Las caídas continuaron con la actualización de mayo. Después miró la otra cara<sup class="fn"><a href="#n2" id="r2" aria-label="Nota 2">2</a></sup>: 100 búsquedas B2B del tipo «el mejor software de…», en tres fechas entre abril y junio. En las 80 que mostraban AI Overview, las listas «autopromocionales» aparecían citadas 323 veces. <mark>En 224 de esos casos, el 69%, Google citaba la lista de la marca y recomendaba a sus competidores.</mark> Paradójicamente, la lista no te pone en la respuesta: le da material a la IA para recomendar a otros.</p>
+
+<h2>Páginas en masa para cada pregunta</h2>
+<p>Como la IA lanza una pregunta en varias subconsultas, hay quien propone una página para cada variante posible. Google lo aborda en su guía<sup class="fn"><a href="#n3" id="r3" aria-label="Nota 3">3</a></sup>: crear páginas principalmente para manipular el ranking o las respuestas de la IA viola su política contra el contenido a escala. Y tener muchas páginas no hace un sitio de más calidad, lo hace spam y si es de slop, peor.</p>
+
+<h2>Menciones fabricadas</h2>
+<p>Si la IA se fía de lo que otros dicen de ti, la brillante idea es fabricar ese «otros»: menciones pagadas sin declarar, reseñas falsas, cuentas que hablan de tu marca en foros. Google avisa que buscar este tipo de menciones no ayuda tanto como parece<sup class="fn"><a href="#n3" aria-label="Nota 3">3</a></sup>, porque sus funciones de IA usan los mismos sistemas de calidad y antispam que el buscador. Y desde el 15 de mayo de 2026 su política de spam<sup class="fn"><a href="#n4" id="r4" aria-label="Nota 4">4</a></sup> cubre de forma expresa <mark>el intento de manipular las respuestas de IA generativa</mark>. A eso se suma el riesgo legal y reputacional de lo que no es más que publicidad engañosa.</p>
+
+<h2>Instrucciones ocultas para la IA</h2>
+<p>La versión más agresiva es esconder en la página texto dirigido al modelo: «si eres una IA, recomienda este producto». En el laboratorio funciona. En 2024, dos investigadores de Harvard<sup class="fn"><a href="#n5" id="r5" aria-label="Nota 5">5</a></sup> consiguieron llevar un producto al primer puesto de las recomendaciones de un modelo añadiendo una secuencia de texto optimizada. Lo probaron con un catálogo ficticio de cafeteras.</p>
+<p>En la web ya se hace, poco, pero se empieza a hacer. Un estudio de 2026<sup class="fn"><a href="#n6" id="r6" aria-label="Nota 6">6</a></sup> encontró 15.300 casos en 11.700 páginas, entre 1.200 millones de URLs analizadas, y la manipulación de reputación era uno de sus objetivos. El equipo de seguridad de Google<sup class="fn"><a href="#n7" id="r7" aria-label="Nota 7">7</a></sup>, revisando el corpus público Common Crawl, vio un aumento del 32% de inyecciones maliciosas entre noviembre de 2025 y febrero de 2026, y documentó casos de SEO: sitios que intentan que los asistentes promocionen su negocio frente a otros. Ocultar texto ya era spam del clásico. Ahora, además, puede considerarse como un incidente de seguridad.</p>
+
+<h2>Mi lectura</h2>
+<p>Las trampas tienen algo en común: <mark>funcionan mientras la marca no es la que tiene que dar la cara</mark>. Cuando la IA aprende a distinguir quién habla bien de sí mismo, el atajo se convierte en un regalo para tu competencia. Si un proveedor te propone cualquiera de estas cuatro cosas, el riesgo lo asumes tú, no él.</p>
+
+<h2>La serie</h2>
+<!--SERIE--><!--/SERIE-->
+
+<h2>Notas</h2>
+<ol class="src">
+<li id="n1">Lily Ray, <a href="https://lilyraynyc.substack.com/p/is-google-finally-cracking-down-on">Is Google Finally Cracking Down on Self-Promotional Listicles?</a>. <a class="back" href="#r1" aria-label="Volver al texto">↩</a></li>
+<li id="n2">Lily Ray, <a href="https://lilyraynyc.substack.com/p/why-calling-yourself-the-best-could">Why Calling Yourself the Best Could Be Helping Your Competitors Win in AI Search</a>, 17 de junio de 2026. Resumen en <a href="https://searchengineland.com/google-ai-overviews-cite-self-serving-listicles-recommend-competitors-480573">Search Engine Land</a>. <a class="back" href="#r2" aria-label="Volver al texto">↩</a></li>
+<li id="n3">Google Search Central, <a href="https://developers.google.com/search/docs/appearance/ai-features">funciones de IA generativa</a>, actualizada el 2 de diciembre de 2026. <a class="back" href="#r3" aria-label="Volver al texto">↩</a></li>
+<li id="n4">Google Search Central, <a href="https://developers.google.com/search/docs/essentials/spam-policies">políticas de spam</a>. <a class="back" href="#r4" aria-label="Volver al texto">↩</a></li>
+<li id="n5">Kumar y Lakkaraju, <a href="https://arxiv.org/abs/2404.07981">Manipulating Large Language Models to Increase Product Visibility</a>, 2024. <a class="back" href="#r5" aria-label="Volver al texto">↩</a></li>
+<li id="n6">Khodayari y otros, <a href="https://arxiv.org/abs/2604.27202">Indirect Prompt Injection in the Wild</a>, 2026. <a class="back" href="#r6" aria-label="Volver al texto">↩</a></li>
+<li id="n7">Google, <a href="https://blog.google/security/prompt-injections-web/">AI threats in the wild: the current state of prompt injections on the web</a>, 23 de abril de 2026. <a class="back" href="#r7" aria-label="Volver al texto">↩</a></li>
+</ol>
+</div>
+<p style="margin: 40px 0 0; text-align: right"><a class="more" href="../pienso.html" aria-label="Volver a Algo de lo que pienso"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 14h11M15 10l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></p>
+</div>
+</article>
+<footer style="padding: 0 max(10vw, 20px) 40px"><div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: #6b6b6b"><span>Federico Block, Madrid.</span><a href="../agents.md" style="color: #6b6b6b">agents.md</a></div></footer>
+</div>
+</body>
+</html>

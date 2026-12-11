@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pregúntale por su grupo de control · Federico Block</title>
+<meta name="description" content="Un protocolo mínimo para medir la visibilidad en una IA y seis preguntas para cualquier proveedor de GEO. Sexta y última nota de la Serie GEO.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#000000}a:hover{color:#e2231a}.ico:hover{color:#000000 !important}
+a:focus-visible{outline:2px solid #e2231a;outline-offset:3px}
+.wrap{max-width:920px;margin:0 auto}
+.rule{height:3px;background:#000000;margin-bottom:28px;transform-origin:left center}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline: view()){.rule{animation:draw linear both;animation-timeline:view();animation-range:entry 0% cover 15%}}}
+.more{display:inline-flex;align-items:center;gap:12px;font-weight:700;text-decoration:none;color:#000000}.more svg{transition:transform .2s ease}.more:hover svg{transform:translateX(4px)}
+@media (prefers-reduced-motion:reduce){.more svg{transition:none}}
+mark{background:linear-gradient(transparent 60%, #FFE36B 60%);color:inherit;padding:0 1px}
+.body p{margin:0 0 18px}
+.body h2{margin:40px 0 16px;font-family:'Bodoni Moda','Bodoni 72',Didot,serif;font-weight:400;font-size:26px;line-height:1.2}
+.tldr{margin:0 0 18px;padding:0;list-style:none;border-top:1px solid #d9d9d9}
+.tldr li{padding:16px 0;border-bottom:1px solid #d9d9d9}
+.tldr b{display:block;margin-bottom:4px}
+.serie{margin:0 0 18px;padding-left:1.4em}
+.serie li{margin:0 0 6px}
+.src{margin:0;padding-left:1.6em;font-size:14px;color:#3d3d3d}
+.src li:target{background:#fff6c7}
+.src .back{text-decoration:none;color:#6b6b6b}
+.fn{font-size:.7em;line-height:0;margin-left:1px}
+.fn a{text-decoration:none;color:#e2231a;font-weight:700;padding:0 1px}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.src li{margin:0 0 6px}
+</style>
+</head>
+<body>
+<div style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #000000; background: #ffffff; font-size: 17px; line-height: 1.55">
+<header style="padding: clamp(32px, 4vw, 56px) max(10vw, 20px) 0">
+<div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px 40px">
+<div>
+<a href="../index.html" style="display: block; font-size: clamp(28px, 3vw, 40px); line-height: 1.1; font-weight: 300; color: #6b6b6b; text-decoration: none">Federico Block</a>
+<p style="margin: 8px 0 0; color: #6b6b6b">Innovación e IA. Medios, marketing y tecnología.</p>
+</div>
+<p style="margin: 0; display: flex; gap: 20px; padding-top: 12px">
+<a class="ico" href="https://www.linkedin.com/in/federicoblock/" aria-label="LinkedIn" style="display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; color: #6b6b6b"><svg width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="LinkedIn"><rect x="0.75" y="0.75" width="22.5" height="22.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"></rect><text x="12" y="17" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="currentColor">in</text></svg></a>
+<a class="ico" href="https://github.com/fedeblock" aria-label="GitHub" style="display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; color: #6b6b6b"><svg width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="GitHub"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a>
+</p>
+</div>
+</header>
+<article style="padding: clamp(64px, 7vw, 104px) max(10vw, 20px) clamp(80px, 9vw, 136px)">
+<div class="wrap"><div class="rule"></div>
+<p style="margin: 0 0 12px; color: #6b6b6b">Algo de lo que pienso. Serie GEO, 6.</p>
+<h1 style="margin: 0 0 24px; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-weight: 400; font-size: clamp(28px, 3vw, 40px); line-height: 1.15">Pregúntale por su grupo de control</h1>
+<p style="margin: 0 0 40px; color: #6b6b6b; max-width: 36em"><!--FECHA-->Cierro la serie con lo que puedes poner en práctica: un protocolo mínimo para medir la visibilidad en una IA y seis preguntas para hacerle a cualquiera que te venda GEO.</p>
+<div class="body" style="max-width: 36em">
+<p>En las notas anteriores vimos que las respuestas de una IA cambian cada día, que los trucos más vendidos no tienen evidencia y que los atajos ya son spam. Lo único que nos queda es preguntarnos: ¿cómo sé si lo que hago funciona?</p>
+
+<h2>El protocolo mínimo</h2>
+<ol class="serie">
+<li><b>Un panel de preguntas fijo.</b> Las que haría tu cliente, con y sin el nombre de tu marca, en cada idioma y país que te importe. Con control de versiones: si cambias una pregunta, es una serie nueva.</li>
+<li><b>Muchas repeticiones.</b> El estudio de St. Gallen<sup class="fn"><a href="#n1" id="r1" aria-label="Nota 1">1</a></sup> calcula unas siete ejecuciones de cada pregunta por día, y una ventana de entre 10 y 24 días, para que el margen de error sea aceptable. El resultado no es una posición sino <mark>una probabilidad de aparecer, con su margen</mark>.</li>
+<li><b>Un grupo de control.</b> Cambia un conjunto de páginas o temas y deja otro equivalente sin tocar. Es lo que hizo Ahrefs para medir el impacto de schema<sup class="fn"><a href="#n2" id="r2" aria-label="Nota 2">2</a></sup>, y por eso su resultado es metodológicamente más sólido. Sin control, cualquier subida puede ser estacionalidad, una campaña, un cambio de modelo, lo que sea.</li>
+<li><b>Un calendario de cambios externos.</b> Apunta cuándo cambian los modelos que la gente utiliza: en enero del 2026 AI Overviews pasó a Gemini 3 y, entre julio de 2025 y marzo de 2026, la contribución a sus citas que venía del top 10 cayó del 76% al 38%<sup class="fn"><a href="#n3" id="r3" aria-label="Nota 3">3</a></sup>.</li>
+<li><b>Citar no es recomendar.</b> Mide las dos cosas por separado. La cita de una página tuya puede estar sirviendo para recomendar a otro.</li>
+<li><b>Mención antes que sentimiento.</b> El estudio de Ranqo<sup class="fn"><a href="#n4" id="r4" aria-label="Nota 4">4</a></sup> observó que el sentimiento cambia casi 7 veces más que la mención. De todos los paneles es la métrica menos fiable.</li>
+</ol>
+
+<h2>Los datos que tienes</h2>
+<p>Si quieres, paga un panel, pero antes te conviene ver los datos de las propias plataformas. Search Console tiene desde junio de 2026 un informe<sup class="fn"><a href="#n5" id="r5" aria-label="Nota 5">5</a></sup> de visibilidad en AI Overviews y AI Mode, con datos desde el 18 de mayo; muestra impresiones, no clics. Bing Webmaster Tools ofrece desde febrero un informe de citas en Copilot<sup class="fn"><a href="#n6" id="r6" aria-label="Nota 6">6</a></sup>. Y ChatGPT etiqueta su tráfico<sup class="fn"><a href="#n7" id="r7" aria-label="Nota 7">7</a></sup> con <code>utm_source=chatgpt.com</code>, visible en cualquier analítica. No cubren todos los motores, pero son datos de primera mano.</p>
+
+<h2>Seis preguntas para un proveedor de GEO</h2>
+<ol class="serie">
+<li>¿Cuántas veces ejecutas cada pregunta, en qué motores, desde qué país y con qué idioma?</li>
+<li>¿Me das márgenes de error o solo porcentajes?</li>
+<li>¿Dónde está el grupo de control de tus casos de éxito?</li>
+<li>¿Cómo separas tu efecto del SEO, de la estacionalidad y de los cambios de modelo?</li>
+<li>¿Tu propuesta se basa en llms.txt, schema o contenido troceado? Si es así, revisa <a href="mitos.html">la nota 3</a>.</li>
+<li>¿Propones crear listas, menciones o páginas a escala? Si es así, el riesgo de spam lo asumo yo.</li>
+</ol>
+<p>Y una que lo resume: si te garantiza una posición, no sigas. Ninguna plataforma la garantiza.</p>
+
+<h2>Mi lectura</h2>
+<p>El GEO comparte algo con todo lo nuevo: <mark>se vende antes de poder medirse</mark>. Pero la diferencia es que ahora ya se puede medir, con método y con datos de las propias plataformas. Quien no lo hace no vende optimización sino esperanza. Y hay un dato de fondo: en el experimento C-SEO Bench<sup class="fn"><a href="#n8" id="r8" aria-label="Nota 8">8</a></sup>, cuando todos los competidores aplicaban la misma técnica, las ganancias tendían a cero. <mark>Lo que de verdad diferencia es lo que no se puede copiar</mark>: tu experiencia, tus datos y lo que otros dicen de ti, realmente.</p>
+
+<h2>La serie</h2>
+<!--SERIE--><!--/SERIE-->
+
+<h2>Notas</h2>
+<ol class="src">
+<li id="n1">Schulte, Bleeker y Kaufmann, <a href="https://arxiv.org/abs/2604.07585">Don't Measure Once</a>, Universidad de St. Gallen, abril de 2026. <a class="back" href="#r1" aria-label="Volver al texto">↩</a></li>
+<li id="n2">Ahrefs, <a href="https://ahrefs.com/blog/schema-ai-citations/">We Tracked 1,885 Pages Adding Schema. AI Citations Barely Moved</a>, 11 de mayo de 2026. <a class="back" href="#r2" aria-label="Volver al texto">↩</a></li>
+<li id="n3">Ahrefs, <a href="https://ahrefs.com/blog/ai-overview-citations-top-10/">38% of AI Overview citations pull from the top 10</a>, marzo de 2026. <a class="back" href="#r3" aria-label="Volver al texto">↩</a></li>
+<li id="n4">Kumar, <a href="https://arxiv.org/abs/2606.20065">GEO at Scale</a>, Ranqo, junio de 2026. <a class="back" href="#r4" aria-label="Volver al texto">↩</a></li>
+<li id="n5">Google Search Central, <a href="https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports">informes de IA generativa en Search Console</a>, 3 de junio de 2026. <a class="back" href="#r5" aria-label="Volver al texto">↩</a></li>
+<li id="n6">Bing, <a href="https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview">Introducing AI Performance in Bing Webmaster Tools</a>, febrero de 2026. <a class="back" href="#r6" aria-label="Volver al texto">↩</a></li>
+<li id="n7">OpenAI, <a href="https://help.openai.com/en/articles/12627856-publishers-and-developers-faq">Publishers and Developers FAQ</a>. <a class="back" href="#r7" aria-label="Volver al texto">↩</a></li>
+<li id="n8">Puerto y otros, <a href="https://arxiv.org/abs/2506.11097">C-SEO Bench: Does Conversational SEO Work?</a>, NeurIPS 2025. <a class="back" href="#r8" aria-label="Volver al texto">↩</a></li>
+</ol>
+</div>
+<p style="margin: 40px 0 0; text-align: right"><a class="more" href="../pienso.html" aria-label="Volver a Algo de lo que pienso"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 14h11M15 10l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></p>
+</div>
+</article>
+<footer style="padding: 0 max(10vw, 20px) 40px"><div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: #6b6b6b"><span>Federico Block, Madrid.</span><a href="../agents.md" style="color: #6b6b6b">agents.md</a></div></footer>
+</div>
+</body>
+</html>

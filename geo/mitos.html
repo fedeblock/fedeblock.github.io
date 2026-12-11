@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tres recetas de GEO que no aguantan una prueba · Federico Block</title>
+<meta name="description" content="El llms.txt, el schema y el contenido troceado, contrastados con datos. Tercera nota de la Serie GEO.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#000000}a:hover{color:#e2231a}.ico:hover{color:#000000 !important}
+a:focus-visible{outline:2px solid #e2231a;outline-offset:3px}
+.wrap{max-width:920px;margin:0 auto}
+.rule{height:3px;background:#000000;margin-bottom:28px;transform-origin:left center}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline: view()){.rule{animation:draw linear both;animation-timeline:view();animation-range:entry 0% cover 15%}}}
+.more{display:inline-flex;align-items:center;gap:12px;font-weight:700;text-decoration:none;color:#000000}.more svg{transition:transform .2s ease}.more:hover svg{transform:translateX(4px)}
+@media (prefers-reduced-motion:reduce){.more svg{transition:none}}
+mark{background:linear-gradient(transparent 60%, #FFE36B 60%);color:inherit;padding:0 1px}
+.body p{margin:0 0 18px}
+.body h2{margin:40px 0 16px;font-family:'Bodoni Moda','Bodoni 72',Didot,serif;font-weight:400;font-size:26px;line-height:1.2}
+.tldr{margin:0 0 18px;padding:0;list-style:none;border-top:1px solid #d9d9d9}
+.tldr li{padding:16px 0;border-bottom:1px solid #d9d9d9}
+.tldr b{display:block;margin-bottom:4px}
+.serie{margin:0 0 18px;padding-left:1.4em}
+.serie li{margin:0 0 6px}
+.src{margin:0;padding-left:1.6em;font-size:14px;color:#3d3d3d}
+.src li:target{background:#fff6c7}
+.src .back{text-decoration:none;color:#6b6b6b}
+.fn{font-size:.7em;line-height:0;margin-left:1px}
+.fn a{text-decoration:none;color:#e2231a;font-weight:700;padding:0 1px}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.src li{margin:0 0 6px}
+</style>
+</head>
+<body>
+<div style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #000000; background: #ffffff; font-size: 17px; line-height: 1.55">
+<header style="padding: clamp(32px, 4vw, 56px) max(10vw, 20px) 0">
+<div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px 40px">
+<div>
+<a href="../index.html" style="display: block; font-size: clamp(28px, 3vw, 40px); line-height: 1.1; font-weight: 300; color: #6b6b6b; text-decoration: none">Federico Block</a>
+<p style="margin: 8px 0 0; color: #6b6b6b">Innovación e IA. Medios, marketing y tecnología.</p>
+</div>
+<p style="margin: 0; display: flex; gap: 20px; padding-top: 12px">
+<a class="ico" href="https://www.linkedin.com/in/federicoblock/" aria-label="LinkedIn" style="display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; color: #6b6b6b"><svg width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="LinkedIn"><rect x="0.75" y="0.75" width="22.5" height="22.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"></rect><text x="12" y="17" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="currentColor">in</text></svg></a>
+<a class="ico" href="https://github.com/fedeblock" aria-label="GitHub" style="display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; color: #6b6b6b"><svg width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="GitHub"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a>
+</p>
+</div>
+</header>
+<article style="padding: clamp(64px, 7vw, 104px) max(10vw, 20px) clamp(80px, 9vw, 136px)">
+<div class="wrap"><div class="rule"></div>
+<p style="margin: 0 0 12px; color: #6b6b6b">Algo de lo que pienso. Serie GEO, 3.</p>
+<h1 style="margin: 0 0 24px; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-weight: 400; font-size: clamp(28px, 3vw, 40px); line-height: 1.15">Tres recetas de GEO que no aguantan una prueba</h1>
+<p style="margin: 0 0 40px; color: #6b6b6b; max-width: 36em"><!--FECHA-->El llms.txt, el schema y el contenido troceado son las recomendaciones más repetidas para salir en las respuestas de una IA. Contamos con datos sobre las tres.</p>
+<div class="body" style="max-width: 36em">
+<p>Toda disciplina nueva genera sus rituales. En el GEO, tres se repiten en casi cualquier guía: publicar un archivo llms.txt, añadir marcado schema.org y partir el contenido en fragmentos cortos para que la IA lo digiera mejor. Las tres suenan razonables, expertas. Ninguna resiste los datos que hay hoy.</p>
+
+<h2>llms.txt: un archivo que no lee nadie</h2>
+<p>La idea es un archivo en la raíz del sitio, en Markdown, que resuma el contenido para los modelos de lenguaje. Una especie de robots.txt para la IA. El problema es que ninguna gran plataforma confirma que lo use.</p>
+<p>Ahrefs<sup class="fn"><a href="#n1" id="r1" aria-label="Nota 1">1</a></sup> revisó en mayo de 2026 los registros de 137.000 dominios. Unos 38.000 tenían un llms.txt válido. <mark>El 97% no recibió ni una sola petición en todo el mes</mark>: ni bots ni personas. Un 12% de las pocas visitas venía de herramientas que estudian o auditan el propio archivo. Por otro lado, SE Ranking<sup class="fn"><a href="#n2" id="r2" aria-label="Nota 2">2</a></sup> analizó unos 300.000 dominios y no encontró relación entre tenerlo y ser citado; quitar esa variable de su modelo incluso mejoraba sus predicciones.</p>
+<p>Google lo dice en su guía oficial<sup class="fn"><a href="#n3" id="r3" aria-label="Nota 3">3</a></sup>: no es necesario crear archivos especiales legibles por máquinas para aparecer en su búsqueda con IA, y su buscador los ignora. Sirve, como mucho, para la documentación que leen los agentes de programación.</p>
+
+<h2>Schema: correlación no es causa</h2>
+<p>El argumento a favor del schema podría parecer sólido. Ahrefs<sup class="fn"><a href="#n4" id="r4" aria-label="Nota 4">4</a></sup> comprobó sobre 6 millones de URLs que las páginas citadas por la IA tenían casi tres veces más probabilidad de llevar marcado JSON-LD. Pero los sitios con schema suelen ser sitios mejor cuidados, optimizados, en todo lo demás.</p>
+<p>Así que hicieron el experimento singular: siguieron 1.885 páginas que añadieron schema entre agosto de 2025 y marzo de 2026, y las compararon con páginas de control de otros dominios que no lo hicieron. En AI Mode y en ChatGPT, hubo una diferencia del 2% que no se distingue del ruido. En AI Overviews, un 4,6% menos de citas, pequeño y con ambos grupos ya en caída. <mark>Ningún aumento en ninguna plataforma.</mark></p>
+<p>Google también lo dice<sup class="fn"><a href="#n3" aria-label="Nota 3">3</a></sup>: el schema no es necesario y no hay marcado especial para la IA. Sigue siendo útil para los resultados enriquecidos y para las fichas de producto. No es un motivo para que te citen.</p>
+
+<h2>Contenido troceado: una solución sin problema</h2>
+<p>La tercera receta es escribir en bloques mínimos, una idea por párrafo y una pregunta por sección, porque «así la IA lo entiende mejor». Google responde en la misma guía<sup class="fn"><a href="#n3" aria-label="Nota 3">3</a></sup>: no hace falta partir el contenido en piezas pequeñas, sus sistemas entienden varios temas en una página y no hay una extensión ideal. Tampoco hace falta escribir de una manera especial para la IA.</p>
+<p>Un texto claro es mejor para cualquier lector, humano o no. No hay ningún estudio que muestre que trocearlo mejore las citas.</p>
+
+<h2>Mi lectura</h2>
+<p>Los tres mitos comparten un rasgo: <mark>son baratos de vender y fáciles de facturar</mark>. Un archivo, un marcado, una reescritura. Parecen una solución técnica y por eso se venden bien. Lo que de verdad mueve la visibilidad, que otros hablen de ti, no cabe en un entregable de una semana.</p>
+<p>Vuelvo sobre la advertencia: los dos estudios de Ahrefs vienen de una empresa que vende herramientas de visibilidad en IA. Que sus conclusiones no la favorezcan les da algo más de crédito.</p>
+
+<h2>La serie</h2>
+<!--SERIE--><!--/SERIE-->
+
+<h2>Notas</h2>
+<ol class="src">
+<li id="n1">Ahrefs, <a href="https://ahrefs.com/blog/llmstxt-study/">We Analyzed 137K Sites: 97% of llms.txt Files Never Get Read</a>, 15 de junio de 2026. <a class="back" href="#r1" aria-label="Volver al texto">↩</a></li>
+<li id="n2">SE Ranking, <a href="https://seranking.com/blog/llms-txt/">Does LLMs.txt impact your AI visibility and citations?</a>, noviembre de 2025. <a class="back" href="#r2" aria-label="Volver al texto">↩</a></li>
+<li id="n3">Google Search Central, <a href="https://developers.google.com/search/docs/appearance/ai-features">funciones de IA generativa</a>, actualizada el 2 de diciembre de 2026. <a class="back" href="#r3" aria-label="Volver al texto">↩</a></li>
+<li id="n4">Ahrefs, <a href="https://ahrefs.com/blog/schema-ai-citations/">We Tracked 1,885 Pages Adding Schema. AI Citations Barely Moved</a>, 11 de mayo de 2026. <a class="back" href="#r4" aria-label="Volver al texto">↩</a></li>
+</ol>
+</div>
+<p style="margin: 40px 0 0; text-align: right"><a class="more" href="../pienso.html" aria-label="Volver a Algo de lo que pienso"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 14h11M15 10l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></p>
+</div>
+</article>
+<footer style="padding: 0 max(10vw, 20px) 40px"><div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: #6b6b6b"><span>Federico Block, Madrid.</span><a href="../agents.md" style="color: #6b6b6b">agents.md</a></div></footer>
+</div>
+</body>
+</html>
