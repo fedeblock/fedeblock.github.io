@@ -1,5 +1,6 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What changes when a model is adapted to its harness, measured under the same conditions</title><link rel="alternate" hreflang="es" href="../informe.html"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&amp;display=swap" rel="stylesheet">
 <style>
+.idioma{white-space:nowrap}.idioma a{text-decoration:none}.idioma a:hover{color:var(--rojo)}
 :root{--tinta:#111;--texto:#3D3D3D;--suave:#6B6B6B;--linea:#E3E3E3;--rojo:#E2231A;--amarillo:#FFE36B;--A:#7B3FC4;--B:#009C8A;--D:#2F6FDE;--C:#C26E00;--bodoni:'Bodoni Moda',Didot,'Bodoni 72',serif}
 *{box-sizing:border-box;margin:0}
 body{background:#fff;color:var(--tinta);font:17px/1.55 'Helvetica Neue',Helvetica,Arial,sans-serif}
@@ -86,7 +87,7 @@ details{margin:1.5rem 0}summary{cursor:pointer;color:var(--suave)}
 
 .sec .notas{max-width:75ch}.sec .preg{max-width:75ch}
 </style>
-<header class="cab"><a class="nom" href="https://fedeblock.github.io">Federico Block</a><span class="etq">Laboratory, local AI · <a href="../informe.html" hreflang="es">en español</a></span></header>
+<header class="cab"><a class="nom" href="https://fedeblock.github.io">Federico Block</a><span class="etq">Laboratory, local AI · <span class="idioma"><b aria-current="true">[EN]</b> <a href="../informe.html" hreflang="es">[ES]</a></span></span></header>
 <main>
 <section class="hero0"><p class="etq">pi-here-bench · 11 December 2026</p><h1>What changes when a model is adapted to its harness, measured under the same conditions</h1>
 <div class="intro"><p>Testing models in a local environment, with no external calls, is only useful if the model really solves what you ask of it.</p><p>Hugging Face published a version of Qwen3.8-27B adapted to the <code>pi</code> harness. I compared it with the original under the same conditions, and separated two things that used to be mixed: the adaptation and the engine.</p></div></section>
