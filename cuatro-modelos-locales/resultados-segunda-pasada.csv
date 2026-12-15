@@ -1,0 +1,15 @@
+model,exercise,result,seconds,seconds_to_first_pass,best_tests_passed,tests_total,new_pass
+qwen4-bench:35b-a3b-nvfp4,alphametics,failed,2775,,0,9,
+qwen4-bench:35b-a3b-nvfp4,go-counting,failed,890,,5,11,
+qwen4-bench:35b-a3b-nvfp4,zebra-puzzle,passed,670,661,2,2,yes
+inkling-bench:26b-a5b,book-store,passed,110,70,17,17,already_counted
+inkling-bench:26b-a5b,go-counting,timed_out,5400,,0,11,
+inkling-bench:26b-a5b,ocr-numbers,timed_out,5400,,0,16,
+inkling-bench:26b-a5b,react,failed,1243,,2,13,
+inkling-bench:26b-a5b,state-of-tic-tac-toe,failed,778,,9,27,
+inkling-bench:26b-a5b,tournament,passed,167,138,12,12,yes
+qwen3.8-pi-adapted:q8_0,bowling,failed,984,,23,30,
+qwen3.8-pi-adapted:q8_0,connect,passed,1003,881,10,10,yes
+qwen3.8-pi-adapted:q8_0,go-counting,failed,87,,7,11,
+qwen3.8-pi-adapted:q8_0,scale-generator,passed,428,312,19,19,yes
+qwen3.8-pi-adapted:q8_0,state-of-tic-tac-toe,failed,856,,23,27,

@@ -91,7 +91,7 @@ a{color:#000000}a:hover{color:#e2231a}.ico:hover{color:#000000 !important}
 <li><strong>Ninguna skill leída:</strong> no se abrió ningún <code>SKILL.md</code>, aunque en 14 de las 30 ejecuciones el razonamiento o la respuesta mencionan las skills. Cargar superpowers añadió unos 1.800 tokens de entrada.</li>
 <li><strong>Carpeta temporal negada:</strong> el aislamiento no permite <code>/tmp</code>, que el modelo usa por costumbre. Hubo algún permiso denegado en 20 de 30 ejecuciones de cada configuración (28 denegaciones con superpowers, 22 sin él; algunas por rutas inventadas por el modelo). Es un defecto del banco.</li>
 <li><strong>Pruebas muy largas:</strong> en 4 ejecuciones de cada configuración, comandos escritos por el modelo consumieron más de 10 minutos. No hay límite por comando.</li>
-<li><strong>Tope de salida:</strong> Pi pide como máximo 16.384 tokens por respuesta; hubo respuestas mayores, de hasta 28.976.</li>
+<li><strong>Tope de salida:</strong> Pi pide como máximo 16.384 tokens por respuesta, pero Ollama no lo aplica: Pi lo envía en un campo (<code>max_completion_tokens</code>) que Ollama ignora. Hubo respuestas mayores, de hasta 28.976. <em>Causa añadida el 15 de diciembre de 2026.</em></li>
 <li><strong>Calificación local:</strong> el calificador pasa 704 de 704 soluciones publicadas, pero no es el juez original. Ninguna solución aceptada tardó más de 20 segundos en calificarse.</li>
 <li><strong>Revisión:</strong> no encontré soluciones que falsearan las marcas del calificador ni lecturas de otras ejecuciones.</li>
 </ul>
