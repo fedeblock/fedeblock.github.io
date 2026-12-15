@@ -91,7 +91,7 @@ a{color:#000000}a:hover{color:#e2231a}.ico:hover{color:#000000 !important}
 <li><strong>No skill read:</strong> no <code>SKILL.md</code> was opened, although in 14 of the 30 runs the reasoning or the answer mentions the skills. Loading superpowers added about 1,800 input tokens.</li>
 <li><strong>Temporary folder denied:</strong> the isolation does not allow <code>/tmp</code>, which the model uses out of habit. There was some permission denial in 20 of 30 runs of each setup (28 denials with superpowers, 22 without; some from paths the model made up). It is a defect of the benchmark.</li>
 <li><strong>Very long tests:</strong> in 4 runs of each setup, commands written by the model used up more than 10 minutes. There is no per-command limit.</li>
-<li><strong>Output cap:</strong> Pi asks for at most 16,384 tokens per answer; there were longer ones, up to 28,976.</li>
+<li><strong>Output cap:</strong> Pi asks for at most 16,384 tokens per answer, but Ollama does not apply it: Pi sends it in a field (<code>max_completion_tokens</code>) that Ollama ignores. There were longer answers, up to 28,976. <em>Cause added on 15 December 2026.</em></li>
 <li><strong>Local grading:</strong> the grader passes 704 of 704 published solutions, but it is not the original judge. No accepted solution took more than 20 seconds to grade.</li>
 <li><strong>Review:</strong> I found no solutions faking the grader's markers and no reads of other runs.</li>
 </ul>
