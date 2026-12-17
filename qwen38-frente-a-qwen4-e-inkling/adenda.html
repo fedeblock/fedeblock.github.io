@@ -1,0 +1,114 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Adenda: dos ajustes del montaje que condicionan lo que mide la comparación</title><link rel="alternate" hreflang="en" href="en/adenda.html"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&amp;display=swap" rel="stylesheet">
+<style>
+.idioma{white-space:nowrap}.idioma a{text-decoration:none}.idioma a:hover{color:var(--rojo)}
+:root{--tinta:#111;--texto:#3D3D3D;--suave:#6B6B6B;--linea:#E3E3E3;--rojo:#E2231A;--amarillo:#FFE36B;--A:#7B3FC4;--B:#009C8A;--D:#2F6FDE;--C:#C26E00;--bodoni:'Bodoni Moda',Didot,'Bodoni 72',serif}
+*{box-sizing:border-box;margin:0}
+body{background:#fff;color:var(--tinta);font:17px/1.55 'Helvetica Neue',Helvetica,Arial,sans-serif}
+a{color:inherit}a:hover{color:var(--rojo)}a:focus-visible{outline:2px solid var(--rojo);outline-offset:3px}
+mark{background:linear-gradient(transparent 60%,var(--amarillo) 60%);color:inherit;padding:0 1px}
+h1,h2,h3{font-family:var(--bodoni);font-weight:400}
+h3{font-size:1.25em;line-height:1.2}
+.etq{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--suave)}
+.n{font-family:var(--bodoni);font-size:20px;color:var(--rojo)}
+.cabsec{display:flex;flex-direction:column;gap:10px;margin-bottom:22px}.cabsec h2{font-size:40px;line-height:1.1}
+.preg{color:var(--texto);font-size:.9em;margin:.3em 0 .9em;max-width:42ch}
+small{color:var(--suave)}
+code{font:.86em ui-monospace,'SF Mono',monospace;background:#F3F3F3;padding:.05em .3em}
+.disco{display:inline-grid;place-items:center;width:1.5em;height:1.5em;background:var(--k);color:#fff;font:700 .78em 'Helvetica Neue',sans-serif;flex:none}
+.tira{display:grid;gap:.45em;border-top:1px solid var(--tinta);padding-top:.8em}
+.fila{display:grid;grid-template-columns:13em 1fr 5em;align-items:center;gap:1em}
+.et{display:flex;gap:.7em;align-items:center}.et span{display:grid;line-height:1.2}.et small{font-size:.78em}
+.celdas{display:grid;grid-template-columns:repeat(32,1fr);gap:3px}
+.c{aspect-ratio:1;display:block}
+.c.ok{background:var(--k)}
+.c.ko{border:2px solid var(--k);background:#fff;position:relative}
+.c.ko::after{content:"";position:absolute;left:25%;right:25%;top:calc(50% - 1px);height:2px;background:var(--k)}
+.c.pend{background:repeating-linear-gradient(135deg,#D9D9D9 0 3px,#F4F4F4 3px 6px)}
+.nums{font:.62em/1 ui-monospace,'SF Mono',monospace;color:var(--suave)}.nums span{text-align:center}.nums a{color:inherit;text-decoration:none}.nums a:hover{color:var(--rojo);text-decoration:underline}
+.tot{text-align:right;line-height:1}.tot strong{font:400 2.4em var(--bodoni)}.tot small{display:block;font-size:.72em}
+.leyenda{display:flex;gap:1.4em;flex-wrap:wrap;font-size:.8em;color:var(--suave);align-items:center;margin-top:.9em}
+.leyenda .c{width:1.1em;display:inline-block;vertical-align:-.25em;margin-right:.35em;--k:var(--tinta)}
+.pares{display:grid;grid-template-columns:repeat(3,1fr);gap:2em}
+.par{border-top:1px solid var(--tinta);padding-top:.9em}
+.pista{display:grid;grid-template-columns:1.6em 1fr;align-items:center;gap:.5em;margin:.35em 0;color:var(--k)}
+.pista .n{font:700 .85em 'Helvetica Neue',sans-serif;color:var(--k)}
+.eje{position:relative;height:1.7em;border-bottom:1px solid var(--linea)}
+.eje u{position:absolute;top:calc(50% - 3px);height:6px;background:var(--k);opacity:.28}
+.eje b{position:absolute;top:calc(50% - 7px);width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--k);box-shadow:0 0 0 2px #fff}
+.eje em{position:absolute;top:-.2em;margin-left:-.3em;font:700 .8em ui-monospace,monospace;font-style:normal;color:var(--tinta);transform:translateY(-100%);padding-bottom:.1em}
+.eje .vacio{position:static;transform:none;font-weight:400;color:var(--suave)}
+.escala{display:flex;justify-content:space-between;margin-left:2.1em;font:.65em ui-monospace,monospace;color:var(--suave)}
+.ver{margin-top:.7em;font-size:.9em;color:var(--texto)}.ver strong{font-weight:400;background:linear-gradient(transparent 60%,var(--amarillo) 60%)}.ver.pend{color:var(--suave)}
+.tiempos .gran{font:400 1.6em/1.2 var(--bodoni);margin:.2em 0 .8em}.tiempos .gran strong{font-weight:400;background:linear-gradient(transparent 62%,var(--amarillo) 62%)}
+.tf{display:grid;grid-template-columns:15em 1fr 11em;gap:.9em;align-items:center;margin:.9em 0}.tf .tn{display:flex;align-items:center;gap:.5em;font-weight:700;flex-wrap:wrap}.tf .tn small{font-weight:400;color:var(--suave);flex-basis:100%;margin-left:2em;font-size:.78em}
+.tf .tb{display:block;height:26px}.tf .tb i{display:block;height:100%;background:var(--k);border-radius:0 4px 4px 0}.tf .tv strong{font:700 1.15em ui-monospace,monospace}.tf .tv small{display:block;color:var(--suave);font-size:.75em}
+@media(max-width:820px){.tf{grid-template-columns:1fr}}
+.t22,.autores{border-top:1px solid var(--tinta);padding-top:.9em}
+.t22 .f22{display:grid;grid-template-columns:1.8em 6.5em 1fr;gap:.6em;align-items:center;margin:.4em 0}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.autores .au{margin:.7em 0}.autores .au>span{font-size:.85em}
+.bb{display:flex;align-items:center;gap:.5em;margin:.15em 0}.bb i{display:block;height:.9em}
+.bb .g{background:#BDBDBD}.bb .n{background:var(--tinta)}.bb em{font:700 .8em ui-monospace,monospace;font-style:normal;color:var(--tinta)}
+.lg{font-size:.8em;color:var(--suave)}.lg i{display:inline-block;width:.8em;height:.8em;margin:0 .3em 0 .8em;vertical-align:-.1em}
+.lg .g{background:#BDBDBD}.lg .n{background:var(--tinta)}
+.sec{border-top:1px solid var(--tinta);padding:32px 0 72px}
+.sec>.preg{max-width:62ch;font-size:1em}
+.sec a{text-decoration:none;border-bottom:2px solid var(--rojo)}.sec a:hover{color:var(--rojo)}
+.tabla{overflow-x:auto;margin:1rem 0;border-top:1px solid var(--linea)}
+table.pruebas{border-collapse:collapse;width:100%;font-size:.9em}.pruebas th{font:600 12px 'Helvetica Neue',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--suave)}.pruebas th,.pruebas td{padding:.4rem .6rem;border-bottom:1px solid var(--linea);text-align:left}
+.pruebas td.num{font-family:ui-monospace,monospace;color:var(--suave)}.pruebas td .c{width:1.1em;display:inline-block}.pruebas td.ruta code{background:none;padding:0;color:var(--suave)}.pruebas tr:target{background:#FFF6CC}
+.pruebas td a{border-bottom-width:1px}
+.fmts{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin:1rem 0}
+.fmt{border-top:5px solid var(--k);padding-top:.8rem}.fmt header{display:flex;gap:.6em;align-items:center;margin-bottom:.6rem}
+.fmt dl,.plat dl{display:grid;grid-template-columns:auto 1fr;gap:.25rem .8rem;font-size:.85em}.fmt dt,.plat dt{color:var(--suave)}.fmt dd,.plat dd{margin:0}
+.plat{display:grid;grid-template-columns:1fr 1fr;gap:2rem;border-top:1px solid var(--linea);padding-top:1rem}
+.notas{margin:1rem 0 0 1.2rem;max-width:75ch;font-size:.92em;color:var(--texto)}.notas li{margin:.4rem 0}
+.sub{margin:2.5rem 0 .3rem;font-size:26px}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--tinta);color:#EDEDED;padding:1rem 1.2rem;margin:1rem 0;font-size:.82em;overflow-x:auto}pre code{background:none;padding:0;color:inherit}
+.boton{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;background:var(--tinta);color:#fff;font-weight:700;text-decoration:none}.boton:hover{color:#fff;background:var(--rojo)}
+header.cab,main{max-width:1200px;margin:0 auto;padding-left:40px;padding-right:40px}
+header.cab{padding-top:26px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px 32px}
+header.cab a.nom{font-size:19px;font-weight:700;text-decoration:none;letter-spacing:-.01em}
+.hero0{padding:80px 0 72px;display:flex;flex-direction:column;gap:32px}
+.hero0 h1{font-size:76px;line-height:1.05;letter-spacing:-.015em;max-width:15em}
+.intro{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:20px}
+.intro p:first-child{grid-column:1/5;font:italic 400 22px/1.35 var(--bodoni)}.intro p:last-child{grid-column:6/13;font-size:19px;color:var(--texto)}
+.cuerpo{overflow-x:auto}
+.fin{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.lim{max-width:70ch;color:var(--texto);font-size:16px}.lim strong{color:var(--tinta)}
+.contacto{border-top:1px solid var(--tinta);padding:40px 0 56px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:24px}
+.contacto h2{grid-column:1/6;font-size:40px;line-height:1.1}.contacto div{grid-column:6/13;display:flex;flex-direction:column;gap:24px;align-items:flex-start;color:var(--texto);font-size:18px}
+.pie2{grid-column:1/-1;margin-top:32px;padding-top:16px;border-top:1px solid var(--linea);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--suave)}
+details{margin:1.5rem 0}summary{cursor:pointer;color:var(--suave)}
+@media(max-width:1000px){.fmts{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:820px){header.cab,main{padding-left:20px;padding-right:20px}.hero0 h1{font-size:44px}.cabsec h2,.contacto h2{font-size:32px}.pares,.fin,.plat{grid-template-columns:1fr}.intro p:first-child,.intro p:last-child,.contacto h2,.contacto div{grid-column:1/-1}.cuerpo .tira{min-width:720px}.fila{grid-template-columns:9em 1fr 3.5em}}
+@media(max-width:620px){.fmts{grid-template-columns:1fr}}
+.sec .notas{max-width:75ch}.sec .preg{max-width:75ch}.sec .lim{max-width:75ch}</style>
+<header class="cab"><a class="nom" href="https://fedeblock.github.io">Federico Block</a><span class="etq">Laboratorio, IA local · <span class="idioma"><a href="en/adenda.html" hreflang="en">[EN]</a> <b aria-current="true">[ES]</b></span></span></header>
+<main>
+<section class="hero0"><p class="etq">pi-here-bench · 17 de diciembre de 2026</p><h1>Adenda: dos ajustes del montaje que condicionan lo que mide la comparación</h1><div class="intro"><p>Adenda a «Qwen3.8 frente a qwen4 e inkling, en las mismas condiciones».</p><p>La comparación dice qué modelo tarda menos y cuál acierta más. Dos ajustes del montaje (qué significa «sin razonamiento» y qué carpetas puede escribir el modelo) pueden mover esos números sin que el modelo cambie. Los medí. Uno afecta a cómo leer los tiempos de la parte 2; el otro, a qué se puede pedir al banco.</p></div></section>
+<section class="sec"><p class="preg" style="font-size:20px;line-height:1.5;max-width:60ch;color:var(--tinta)"><strong>En breve:</strong> (1) <code>off</code> <strong>no apaga el razonamiento</strong> con Ollama; solo <code>none</code> lo hace, y <code>low</code>, <code>medium</code> y el valor por defecto no se distinguen. (2) El sandbox <strong>niega <code>/tmp</code></strong> y los modelos lo usan igualmente: en la parte 2, de <mark>10 a 29 de 32 sesiones</mark> (según la versión) recibieron al menos una denegación. Con una línea más en el enunciado, de 10 de 16 sesiones a 0 de 16. Las ventajas de tiempo de la parte 2 se mantienen en las tareas sin denegaciones, pero son pocas.</p><p class="preg"><a href="informe.html">Volver a la parte 2: Qwen3.8 frente a qwen4 e inkling</a>.</p></section>
+<section class="sec"><div class="cabsec"><p class="n">01</p><h2>«Sin razonamiento» no lo apaga</h2></div><ul class="notas">
+<li><strong>Qué creía:</strong> que el nivel <code>off</code> del arnés desactivaba el razonamiento.</li>
+<li><strong>Qué pasa:</strong> con <code>off</code>, <code>pi</code> no manda nada y Ollama razona por defecto (unos 1.000 tokens en la prueba). Para apagarlo hace falta que <code>models.json</code> tenga <code>thinkingLevelMap: {"off": "none"}</code>: entonces el razonamiento baja a 0 caracteres en los tres modelos probados.</li>
+<li><strong>Los demás niveles no separan.</strong> <code>low</code>, <code>medium</code> y el valor por defecto dan medianas de tokens que se solapan por completo (original Q8: ausente 661, <code>low</code> 1.032, <code>medium</code> 1.176; MLX: <code>low</code> 1.135, <code>medium</code> 979, <code>high</code> 1.592). Solo <code>none</code> se separa.</li>
+<li><strong><code>high</code> y <code>xhigh</code> fallan en GGUF:</strong> la plantilla del modelo solo acepta <code>xhigh</code>, <code>medium</code> y <code>low</code> (más <code>none</code>), y Ollama traduce el <code>xhigh</code> de la API compatible con OpenAI a <code>max</code>, que la plantilla rechaza. En MLX los cinco valores se aceptan, sin diferencia visible.</li>
+<li><strong>Cómo lo probé:</strong> (A) <code>pi</code> contra un registrador local que reenvía a Ollama, con cada nivel y con y sin <code>thinkingLevelMap</code>; (B) llamadas directas a Ollama con cada valor de <code>reasoning_effort</code> y de <code>think</code>, 3 repeticiones por valor, con una pregunta corta que obliga a razonar. Modelos: Qwen3.8 original en Q8 y Q4_K_M y Qwen3.8 en MLX nvfp4.</li>
+<li><strong>Lo que no prueba:</strong> no probé qwen4 ni inkling. La parte 2 ya decía que su <code>medium</code> no está comprobado como equivalente a su valor por defecto; esto sigue igual. Con 3 repeticiones solo se ven diferencias grandes.</li>
+</ul>
+<p class="lim"><strong>Qué cambia en la lectura de la parte 2:</strong> nada de lo publicado. Los seis brazos usaron <code>medium</code>, que en Qwen3.8 coincide con el valor por defecto. Pero un experimento con <code>off</code> habría razonado, y uno entre <code>low</code> y <code>medium</code> habría medido casi nada.</p></section>
+<section class="sec"><div class="cabsec"><p class="n">02</p><h2>El sandbox niega /tmp</h2></div><ul class="notas">
+<li><strong>Qué pasa:</strong> el sandbox niega <code>/tmp</code> a propósito (es una carpeta compartida: un archivo de una ejecución podría contaminar la siguiente). El modelo escribe ahí por costumbre y recibe «Operation not permitted».</li>
+<li><strong>Cuánto en la parte 2</strong> (primera repetición de cada tarea, sesiones con al menos una denegación):</li>
+</ul><div class="tabla"><table class="pruebas"><tr><th>Versión</th><th>Sesiones con denegación (de 32)</th><th>Mediana con denegación</th><th>Mediana sin denegación</th></tr><tr><td>Original, Q8</td><td>21</td><td>5,5 min</td><td>1,9 min</td></tr><tr><td>Adaptado a pi, Q8</td><td>10</td><td>2,4 min</td><td>1,4 min</td></tr><tr><td>Original, Q4_K_M</td><td>21</td><td>2,9 min</td><td>3,4 min</td></tr><tr><td>Original, MLX</td><td>19</td><td>0,8 min</td><td>1,0 min</td></tr><tr><td>qwen4</td><td>19</td><td>0,9 min</td><td>0,7 min</td></tr><tr><td>inkling</td><td>29</td><td>1,3 min</td><td>2,4 min</td></tr></table></div><p class="lg">Conté la frase «Operation not permitted» en el registro de cada sesión: puede incluir alguna vez que el propio modelo la cite. Las medianas no son comparables entre filas ni entre «con» y «sin»: las tareas son distintas.</p><ul class="notas">
+<li><strong>La prueba controlada</strong> (MLX, tareas 01 a 16, una repetición, misma configuración salvo el enunciado): con <code>solve</code>, 10 de 16 sesiones tuvieron denegaciones (18 en total); con <code>solve-tmp</code>, que añade una línea mandando los temporales a <code>$TMPDIR</code>, 0 de 16. Pasaron 15 y 16 de 16, y el tiempo total fue de 25 y 18 min (una repetición: indicativo).</li>
+<li><strong>¿Explican las denegaciones las diferencias de tiempo de la parte 2?</strong> Miré solo las tareas sin denegaciones ni en el original en Q8 ni en el otro brazo:</li>
+</ul><div class="tabla"><table class="pruebas"><tr><th>Frente al original, Q8</th><th>Tareas sin denegación en ambos</th><th>Más rápido en</th><th>Cociente mediano</th></tr><tr><td>Adaptado a pi, Q8</td><td>10</td><td>8</td><td>0,44</td></tr><tr><td>Original, MLX</td><td>6</td><td>6</td><td>0,38</td></tr><tr><td>qwen4</td><td>5</td><td>5</td><td>0,14</td></tr><tr><td>Original, Q4_K_M</td><td>3</td><td>2</td><td>0,40</td></tr><tr><td>inkling</td><td>1</td><td>1</td><td>0,90</td></tr></table></div><p class="lim">Para el adaptado, MLX y qwen4 la ventaja de tiempo sigue ahí sin denegaciones. <mark>Pero son muestras de 5 a 10 tareas y, además, son las tareas en las que nadie escribió en <code>/tmp</code>: probablemente las más fáciles.</mark> De inkling (29 de 32 con denegaciones) y de Q4_K_M (3 tareas) no se puede decir nada.</p><p class="lim"><strong>Lo que no se ha medido:</strong> si las denegaciones cambian el acierto, y cuánto del tiempo del original en Q8 se va en ellas. Para eso hay que repetir una serie completa con <code>solve-tmp</code>; las seis de la parte 2 usan <code>solve</code>.</p></section>
+<section class="sec"><div class="cabsec"><h2>Lo que no se ha hecho</h2></div><ul class="notas">
+<li>No se tocó el sandbox ni el código del banco (el manifiesto hashea <code>src</code>), así que las series publicadas siguen siendo válidas y comparables.</li>
+<li>El banco <strong>no</strong> añade todavía <code>off → none</code> al mapa de razonamiento ni rechaza <code>high</code>/<code>xhigh</code> con un modelo cuya plantilla no los acepta. Hacerlo cambia <code>src</code>.</li>
+<li>Los tiempos de la parte 2 valen para <code>solve</code> y <code>medium</code>.</li>
+</ul>
+<p class="preg"><strong>Cómo repetirlo:</strong> <code>solve-tmp</code> ya existe como variante de prompt en <code>codegolf-js</code> y <code>polyglot-js</code>; <code>compare</code> la separa en grupos distintos.</p><p class="preg"><a href="resultados-denegaciones.csv">Descargar los datos (CSV, con el tiempo y la denegación de cada sesión)</a>.</p></section>
+<section class="contacto"><h2>Pruébalo con tus propios modelos y tareas.</h2><div><p>Si trabajas con datos que no pueden salir de tu máquina, este banco mide si un modelo local resuelve de verdad lo que le pides. Es de código abierto.</p><a class="boton" href="https://github.com/fedeblock/pi-here-bench">Ver pi-here-bench en GitHub</a></div><p class="pie2"><span>Federico Block</span><span>Madrid</span></p></section>
+</main></html>
