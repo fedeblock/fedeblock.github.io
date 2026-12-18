@@ -96,9 +96,19 @@ for actual, *_ in SERIE:
         else:
             items.append(f'<li>{titulo} <span style="color: #6b6b6b">({larga(fecha).rsplit(" de ", 1)[0]})</span></li>')
     bloque = '<!--SERIE-->\n<ol class="serie">\n' + '\n'.join(items) + '\n</ol>\n<!--/SERIE-->'
+    # enlace al siguiente capítulo, en cuanto está publicado
+    idx = [f for f, *_ in SERIE].index(actual)
+    if idx + 1 < len(SERIE):
+        f2, fecha2, titulo2, _, _ = SERIE[idx + 1]
+        if f2 in publicadas:
+            sig = f'<p class="siguiente"><a href="{f2}">Siguiente capítulo: {titulo2} →</a></p>'
+        else:
+            sig = f'<p class="siguiente" style="color: #6b6b6b">Siguiente capítulo el {larga(fecha2).rsplit(" de ", 1)[0]}: {titulo2}.</p>'
     t = leer(f'geo/{actual}')
     if actual == 'tldr.html':
         items = [(f'<li><a href="{f}">{txt}</a></li>' if f in publicadas else f'<li>{txt}</li>')
                  for f, _, _, _, txt in SERIE[1:]]
         bloque = '<!--SERIE-->\n<ul class="serie">\n' + '\n'.join(items) + '\n</ul>\n<!--/SERIE-->'
+    if idx + 1 < len(SERIE):
+        bloque = bloque.replace('\n<!--/SERIE-->', '\n' + sig + '\n<!--/SERIE-->')
     escribir(f'geo/{actual}', re.sub(r'<!--SERIE-->.*?<!--/SERIE-->', lambda m: bloque, t, flags=re.S))
