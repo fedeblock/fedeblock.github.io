@@ -2,7 +2,7 @@ name: Publicar Serie GEO
 
 on:
   schedule:
-    - cron: '0 6 * * *'   # 7:00 en Madrid en invierno (8:00 en verano)
+    - cron: '23 * * * *'   # cada hora: GitHub retrasa mucho las tareas programadas; publica en cuanto empieza el día en Madrid
   workflow_dispatch:
 
 permissions:
