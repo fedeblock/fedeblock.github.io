@@ -22,7 +22,7 @@ SERIE = [
     ('como-cita-una-ia.html', '2026-12-18', 'Una IA no tiene ranking: tiene probabilidades',
      'De dónde saca una IA a quién cita y por qué medir una vez no sirve.',
      'Cómo decide una plataforma de IA a quién cita, y por qué medir una vez no sirve.'),
-    ('mitos.html', '2026-12-20', 'Tres recetas de GEO que no aguantan una prueba',
+    ('mitos.html', '2026-12-19', 'Tres recetas de GEO que no aguantan una prueba',
      'llms.txt, schema y contenido troceado, contrastados con datos.',
      'Los mitos con datos: llms.txt, schema y contenido troceado.'),
     ('plataformas.html', '2026-12-21', 'Lo que dicen Google, OpenAI, Anthropic, Microsoft y Perplexity',
