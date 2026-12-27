@@ -21,6 +21,7 @@
 
   const MENU = [
     ['curso', 'En curso', 'index.html#curso'],
+    ['laboratorio', 'Laboratorio', 'laboratorio.html'],
     ['hecho', 'Hecho', 'hecho.html'],
     ['creado', 'Creado', 'creado.html'],
     ['pienso', 'Pienso', 'pienso.html'],
