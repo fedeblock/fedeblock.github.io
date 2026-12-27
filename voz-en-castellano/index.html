@@ -52,6 +52,7 @@ blockquote{font:italic 400 22px/1.35 var(--serif);margin:8px 0 14px;min-height:2
 .fu{padding-left:1.3em;font-size:15px;color:var(--ink-soft)}.fu li{margin-bottom:8px}
 .pie{border-top:1px solid var(--ink);padding:20px 0 48px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:15px}
 @media(max-width:820px){.cab,main{padding-inline:20px}.hero{padding:56px 0}.hero h1{font-size:44px}.cs h2{font-size:32px}.paso h3{font-size:26px}.gran{font-size:26px}.doce>:first-child,.doce>:last-child{grid-column:1/-1}.dos{grid-template-columns:1fr}.tf{grid-template-columns:1fr auto;gap:8px 16px}.tf .t{grid-column:1/-1;order:3}.des svg{min-width:680px}blockquote{min-height:0}.cad div{grid-template-columns:1fr;gap:4px}td,th{padding-right:16px}textarea{min-height:158px}}
+.lle{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:20px;font-size:16px}
 .nota{font-size:14px;color:var(--muted);margin-top:14px;max-width:70ch}
 .med{margin-top:48px}.cifras{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:18px 0 36px}.cifras strong{font:400 76px/1 var(--serif);letter-spacing:-.02em;white-space:nowrap}.cifras>:first-child strong{color:var(--red)}.cifras small{font:400 22px var(--serif);letter-spacing:0;margin-left:6px;color:inherit}.cifras p{font-size:15px;color:var(--ink-soft);margin-top:8px}
 .pistas{display:grid;grid-template-columns:5em 1fr;gap:6px 16px;align-items:center;font-size:15px;font-weight:700}.pi{position:relative;height:40px;background:#f5f5f5}.pi i{position:absolute;top:0;bottom:0;background:var(--ink);border-right:2px solid #fff}#pc i{background:var(--red)}.ejet{position:relative;height:22px;font-size:13px;font-weight:400;color:var(--muted)}.ejet span{position:absolute;white-space:nowrap;transform:translateX(-50%)}.ejet span:first-child{transform:none}.ejet span:last-child{transform:translateX(-100%)}
@@ -69,7 +70,7 @@ blockquote{font:italic 400 22px/1.35 var(--serif);margin:8px 0 14px;min-height:2
 <section class="hero"><p class="etq">Voz sintética · 27 de diciembre de 2026</p>
 <h1>Un modelo de voz en castellano que ocupa <em>4,6 MB</em> y se ejecuta en tu browser</h1>
 <div class="doce"><p class="cita">Escribes una frase y la lee en tu propio equipo, sin enviarla a nadie.</p>
-<p class="lead">Phonon es un modelo de voz de Gradium que habla muy bien español y ocupa 74,6 MB. Enseñé a otro modelo, <mark>dieciséis veces más pequeño</mark>, a hablar como él en castellano, con dos de sus voces. Aquí puedes probarlo, comparar los dos y ver cómo se hizo, paso a paso.</p></div></section>
+<p class="lead">Phonon es un modelo de voz de Gradium que habla muy bien español y ocupa 74,6 MB. Enseñé a otro modelo, <mark>dieciséis veces más pequeño</mark>, a hablar como él en castellano, con dos de sus voces. Aquí puedes probarlo, comparar los dos y ver cómo se hizo, paso a paso.<span class="lle"><a href="https://huggingface.co/FedeBlock/voz-mini-castellano">El modelo, en Hugging Face</a><a href="https://github.com/fedeblock/voz-mini-castellano">El motor para el navegador, en GitHub</a></span></p></div></section>
 
 <section class="s" id="prueba"><div class="cs"><p class="n">01</p><h2>Pruébalo</h2></div>
 <canvas id="onda" role="img" aria-label="Forma de onda del audio"></canvas>
@@ -171,6 +172,7 @@ blockquote{font:italic 400 22px/1.35 var(--serif);margin:8px 0 14px;min-height:2
 <div><p class="etq" style="margin-bottom:12px">Cómo se puede usar</p><ul class="lim">
 <li><strong>Las voces son sintéticas.</strong> No las uses para hacerte pasar por alguien ni para engañar sobre quién habla.</li>
 <li><strong>Solo uso no comercial.</strong> El modelo es una adaptación de <a href="https://huggingface.co/gradium/phonon-40m-es">phonon-40m-es</a>, de Gradium, bajo <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.es">CC BY-NC 4.0</a>. Gradium no participa en este proyecto ni lo respalda.</li>
+<li><strong>Puedes llevártelos.</strong> <a href="https://huggingface.co/FedeBlock/voz-mini-castellano">El modelo</a> está en Hugging Face, con esa misma licencia. <a href="https://github.com/fedeblock/voz-mini-castellano">El motor para el navegador</a> está en GitHub, con licencia Apache 2.0.</li>
 <li>Parte de Paradee, de Sahil Mahendrakar, con licencia Apache 2.0, que deriva de <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro-82M</a>. El resto está en <a href="LICENCIAS.html">licencias y créditos</a>.</li></ul></div></div>
 </section>
 <footer class="pie"><b>Federico Block</b><a href="https://fedeblock.github.io">fedeblock.github.io</a></footer>
