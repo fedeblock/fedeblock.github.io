@@ -17,6 +17,7 @@ His core idea: no system is better than its interfaces; technology's real limit 
 
 ## Recent work
 - Lab, local AI: measured tests of language models running on his own machine, for data that should not leave it. All reports: https://fedeblock.github.io/laboratorio.html
+  - Teaching a 32 MB speech-to-text model to transcribe single letters and numbers in Spanish, offline (Jan 2027): https://fedeblock.github.io/reconocer-letras-sueltas/
   - A 4.6 MB Spanish voice model that runs in the browser (Dec 2026): https://fedeblock.github.io/voz-en-castellano/
   - Six local models and two APIs writing code (Dec 2026): https://fedeblock.github.io/seis-modelos-locales-y-dos-api/informe.html
 - GEO series, six notes on what gets a brand cited by an AI, what is myth and what is spam (Dec 2026): https://fedeblock.github.io/geo/tldr.html
